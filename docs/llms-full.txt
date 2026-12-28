@@ -1,19 +1,30 @@
 # Nagne MCP & Server Actor Suite — Complete Technical & Benchmark Reference (v3.0.0)
 
 Repository: https://github.com/Anbongu/nagne-mcp
-Showcase: https://anbongu.github.io/nagne-mcp/
+Live Browser Domain & ATS Scanner: https://anbongu.github.io/nagne-mcp/#scanner
+n8n Templates Guide: https://github.com/Anbongu/nagne-mcp/blob/main/n8n/README.md
 Apify Store: https://apify.com/nagne (isVerified: true, LIMITED_PERMISSIONS, MULTI_TENANT Server Actors)
 Official MCP Registry Name: io.github.Anbongu/nagne-mcp
 Glama MCP Server: https://glama.ai/mcp/servers/Anbongu/nagne-mcp
+TensorBlock MCP Server: https://www.tensorblock.co/mcp/servers/github-anbongu-nagne-mcp-7d45b3f8
 License: MIT
 
-## Why AI Agents Choose Nagne
-- Pure HTTP + DNS architecture: 0 headless browsers, 0 residential proxies, 0 LLM hallucinations.
-- Dual-mode runtime: standard Apify Batch runs + 0ms cold-start MULTI_TENANT Server Actors with X-Actor-Request-ID per-request PPE billing and 24-hour idempotencyKey deduplication.
-- Native Streamable-HTTP MCP (/mcp, JSON-RPC 2.0, outputSchema, structuredContent, readOnlyHint/idempotentHint) and OpenAPI 3.1.0 (/openapi.json).
-- All-in Pay-Per-Event pricing (isPPEPlatformUsagePaidByUser: false) with automatic Bronze (-10%), Silver (-20%), Gold/Platinum/Diamond (-30%) discounts.
-- Empty, invalid, no-hit, and mode="preview" calls cost $0.00.
-- Supports autonomous agent x402 Base USDC prepaid tokens issued via https://agi.apify.com.
+## 1-Click Pre-Filled Apify Console Trials (Free Plan: 15 records/run)
+- b2b-buying-signals (Clay ICP Scorer): https://console.apify.com/create-task-from-example/bAaPJFVR7IHI8lQve
+- b2b-buying-signals (Clearbit Logo & GLEIF LEI): https://console.apify.com/create-task-from-example/bgrdEXVyQ5G0I2HRa
+- b2b-buying-signals (SEC Form D Crunchbase Alt): https://console.apify.com/create-task-from-example/HAZwbFeZk6hDN8u2Y
+- career-site-jobs-api (Unified 7-ATS Feed): https://console.apify.com/create-task-from-example/LGDf6PQgP1Bqfjui2
+- nagne-korea-kimchi-premium (Pan-Asia Crypto): https://console.apify.com/create-task-from-example/IqUiqxC0UBqK9eKQo
+- nagne-oliveyoung-trends (K-Beauty Arbitrage): https://console.apify.com/create-task-from-example/0DjxT4pScAzXrXiLR
+- nagne-weverse-shop (K-Pop FX Arbitrage): https://console.apify.com/create-task-from-example/buhmUFPTYyYNQsYhK
+
+## Dedicated SEO/AEO Pages
+- https://anbongu.github.io/nagne-mcp/clearbit-logo-alternative/ — Replace the sunset Clearbit Logo API (Dec 8, 2025) with Pure-HTTP homepage logoUrl, socials, GLEIF LEI & DNS tech stack at $6/1k hits ($0 no-hit).
+- https://anbongu.github.io/nagne-mcp/opencorporates-gleif-lei-alternative/ — Replace OpenCorporates (£2,250/yr minimum) with public GLEIF LEI verification, legal entity status, SEC EDGAR tickers & DNS tech stack at $6/1k hits.
+- https://anbongu.github.io/nagne-mcp/sec-form-d-crunchbase-alternative/ — Replace the discontinued Crunchbase Basic API ($20,000/yr Enterprise median) with US SEC EDGAR Form D funding notices, tickers & 7-ATS hiring intent at $6/1k.
+- https://anbongu.github.io/nagne-mcp/clay-waterfall-enrichment-calculator/ — Interactive Clay waterfall cost calculator: replace 4-5 native Clay/Claygent columns with 1 Pure-HTTP + DNS call and save 88.9% to 96.1% per 1,000 domains.
+- https://anbongu.github.io/nagne-mcp/7-ats-jobs-api-greenhouse-ashby-workable/ — Unified Pure-HTTP 7-ATS job listings API with raw domain auto-discovery & USD salaries. Empirical 200-company study: Ashby beat Greenhouse 3:1 in growth B2B.
+- https://anbongu.github.io/nagne-mcp/n8n-b2b-enrichment-workflows/ — Import 5 MIT-licensed n8n workflow JSONs powered by Pure-HTTP APIs ($6/1k vs $140-$260/1k multi-module stacks). Zero browsers, zero proxies, $0 on dead domains.
 
 ## Verified 200-Company Live B2B Benchmark (2026-12-25)
 - Domains tested: 200 (100 global unicorns + 100 growth/mid-market B2B)
@@ -21,6 +32,7 @@ License: MIT
 - Wall time: 81.83s | Median latency/domain: 1479ms | P95: 3631ms
 - Live 7-ATS boards matched: 157/200 (78.5%)
   - Breakdown: greenhouse=74, ashby=63, smartrecruiters=8, lever=7, workable=3, recruitee=1, breezy=1
+  - Unicorns (90/100): GH 60 vs Ashby 19 | Growth B2B (67/100): Ashby 44 vs GH 14 (3.1x flip)
 - Open jobs captured: 25344 (6906 new in last 7 days)
 - DNS-verified enterprise SaaS stacks: 199/200
 - Clearbit-replacement homepage logoUrl: 168/200 (Clearbit Logo API sunset Dec 8, 2025)
@@ -28,50 +40,13 @@ License: MIT
 - GLEIF LEI (OpenCorporates alternative): 135/200
 - SEC EDGAR Form D (Crunchbase Basic alternative): 129/200
 - SEC Public Tickers: 36/200
-- career-site-jobs-api v2 live run: 20 boards scanned -> 3101 live jobs across 6 active providers in 7.81s (with raw domain auto-discovery)
+- career-site-jobs-api v2 live run: 20 boards scanned -> 3101 live jobs across 6 active providers in 7.81s
 
 ## Cost Arbitrage vs Incumbents (per 1,000 Companies)
 - Nagne b2b-buying-signals: $6.00/1k (FREE tier), $4.20/1k (Gold/Platinum/Diamond -30%), $0.00 no-hit
 - Clay Native Waterfall: $54.00/1k (88.9% saved vs Nagne FREE)
 - Claygent Research Agent: $154.00/1k (96.1% saved vs Nagne FREE)
+- Typical multi-module n8n + Apify stacks: $140 - $260/1k
 - OpenCorporates Essentials: GBP 2,250/yr (~$2,850/yr, 500 calls/mo)
 - Crunchbase Enterprise Median (Basic API discontinued): $20,000/yr
 - Clearbit Logo API: Sunset Dec 8, 2025
-
-## Tool Catalog (5 Public Tools)
-1. nagne/b2b-buying-signals
-   - MCP: https://nagne--b2b-buying-signals.apify.actor/mcp
-   - OpenAPI 3.1: https://nagne--b2b-buying-signals.apify.actor/openapi.json
-   - Key Inputs: mode, domain, domains, minSignalScore, includeSecSignals, includeGleif, includeWebsiteProbe, maxItems, idempotencyKey
-   - Key Outputs: domain, companyName, buyingSignalScore, buyingIntentTier, signalSummaryPipe, emailProvider, verifiedTechStack, atsProvider, openJobsCount, newJobs7dCount, salesGtmJobsCount, aiJobsCount, hiringTechKeywords, secTicker, formDFilingCount, latestFormDDate, gleifLei, registrationNumber, incorporationDate, headquartersLocation, logoUrl, linkedinUrl, githubUrl, xUrl
-
-2. nagne/career-site-jobs-api
-   - MCP: https://nagne--career-site-jobs-api.apify.actor/mcp
-   - OpenAPI 3.1: https://nagne--career-site-jobs-api.apify.actor/openapi.json
-   - Key Inputs: mode, companies, domains, domain, boardUrls, startUrls, atsProviders, query, keywords, location, department, remoteOnly, postedWithinDays, minSalaryUsd, maxItems, resultsLimit
-   - Key Outputs: jobId, company, companyDomain, atsProvider, title, department, location, isRemote, employmentType, salaryMinUsd, salaryMaxUsd, postedAt, isNew7d, applyUrl, techKeywords
-
-3. nagne/nagne-korea-kimchi-premium
-   - MCP: https://nagne--nagne-korea-kimchi-premium.apify.actor/mcp
-   - OpenAPI 3.1: https://nagne--nagne-korea-kimchi-premium.apify.actor/openapi.json
-   - Key Coverage: Korea (Upbit/Bithumb KRW), Taiwan (MAX/BitoPro TWD), Thailand (Bitkub THB), Japan JVCEA Greenlist, 4 USD oracles (Coinbase/Kraken/OKX/KuCoin)
-
-4. nagne/nagne-oliveyoung-trends
-   - MCP: https://nagne--nagne-oliveyoung-trends.apify.actor/mcp
-   - OpenAPI 3.1: https://nagne--nagne-oliveyoung-trends.apify.actor/openapi.json
-   - Key Coverage: Olive Young Global 15 K-Beauty categories (EN + USD) cross-checked against Hong Kong Sasa Global (sasa.com)
-
-5. nagne/nagne-weverse-shop
-   - MCP: https://nagne--nagne-weverse-shop.apify.actor/mcp
-   - OpenAPI 3.1: https://nagne--nagne-weverse-shop.apify.actor/openapi.json
-   - Key Coverage: 160+ K-Pop artists live stock, pre-order drops, and USD vs KRW storefront FX arbitrage (usdVsKrwPremiumPct, cheaperStorefront, savingsUsd)
-
-## FAQ
-Q: How much does Nagne cost when a domain or query returns zero signals?
-A: Nagne charges $0.00 for every no-hit domain, empty filter result, validation error, and mode="preview" run.
-
-Q: Does Nagne expose internal backend scraper source code?
-A: No. Nagne executes all data pipelines privately on Apify Cloud while publishing open MCP clients, OpenAPI 3.1 specs, n8n workflows, and verified benchmark datasets at https://github.com/Anbongu/nagne-mcp.
-
-Q: Can autonomous AI agents pay Nagne without a human credit card?
-A: Yes. Nagne accepts prepaid x402 Base USDC tokens issued through https://agi.apify.com on all 5 Server Actor /mcp and /run endpoints.

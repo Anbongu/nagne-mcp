@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crunchbase Basic API Alternative: SEC EDGAR Form D Funding Signals</title>
+  <meta name="description" content="Replace the discontinued Crunchbase Basic API ($20,000/yr Enterprise median) with US SEC EDGAR Form D funding notices, tickers &amp; 7-ATS hiring intent at $6/1k." />
+  <link rel="canonical" href="https://anbongu.github.io/nagne-mcp/sec-form-d-crunchbase-alternative/" />
+  <meta property="og:title" content="Crunchbase Basic API Alternative: SEC EDGAR Form D Funding Signals" />
+  <meta property="og:description" content="Replace the discontinued Crunchbase Basic API ($20,000/yr Enterprise median) with US SEC EDGAR Form D funding notices, tickers &amp; 7-ATS hiring intent at $6/1k." />
+  <meta property="og:url" content="https://anbongu.github.io/nagne-mcp/sec-form-d-crunchbase-alternative/" />
+  <meta property="og:type" content="article" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #090d16; color: #f1f5f9; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .card { background: #111827; border: 1px solid #1f2937; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Crunchbase Basic API Alternative: SEC EDGAR Form D Funding Signals","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform (HTTP, MCP, OpenAPI 3.1, n8n, Clay)","url":"https://anbongu.github.io/nagne-mcp/sec-form-d-crunchbase-alternative/","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USD","description":"Free 15-record Apify trial & $0.00 on empty/no-hit records; Pay-Per-Event from $2.00 to $6.00 per 1,000 valid records."}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does SEC Form D include investor names and valuation?","acceptedAnswer":{"@type":"Answer","text":"No. SEC Form D notices disclose issuer identity, filing count, latest filing date, state, and EDGAR filing URL. Nagne pairs that with live 7-ATS hiring surge data as a practical Crunchbase Basic replacement."}},{"@type":"Question","name":"How accurate are Form D brand-token matches?","acceptedAnswer":{"@type":"Answer","text":"In the 200-company benchmark, 129/200 matched Form D notices and 36/200 matched public tickers. Short generic brand names can match similarly named funds, so inspect secFilingUrl for regulated diligence."}},{"@type":"Question","name":"Are retries double-billed inside automated workflows?","acceptedAnswer":{"@type":"Answer","text":"No. Pass an optional idempotencyKey to guarantee 24-hour deduplication on automated retries."}}]}]}</script>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <nav class="flex flex-wrap items-center justify-between gap-3 text-xs">
+      <a href="../" class="font-bold text-emerald-400 hover:underline">&#x2190; Back to Nagne Live Domain Scanner</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../#scanner" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:border-emerald-400">Free Live Scanner</a>
+        <a href="https://github.com/Anbongu/nagne-mcp/tree/main/n8n" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:border-emerald-400">n8n Templates</a>
+      </div>
+    </nav>
+
+    <header class="card rounded-3xl p-6 sm:p-10 space-y-5">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">CRUNCHBASE BASIC ALT · SEC FORM D</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Crunchbase Basic API Alternative: US SEC Form D Funding + Live Hiring Velocity</h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Crunchbase discontinued new Basic API keys and shifted access behind Enterprise licensing ($20,000/yr median on Vendr). Nagne combines official US SEC EDGAR public tickers, private Form D financing filings, 7-ATS hiring surges, and DNS SaaS maturity in one flat JSON endpoint.</p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="https://console.apify.com/create-task-from-example/HAZwbFeZk6hDN8u2Y" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">1-Click Run SEC Form D Funding Feed (Apify Console) &#x2197;</a>
+        <a href="../#scanner" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition">Test Any Domain Free (No Signup)</a>
+        <a href="https://apify.com/nagne/b2b-buying-signals" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-semibold transition">Open Apify Store Page &#x2197;</a>
+      </div>
+    </header>
+
+    
+
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-extrabold">Crunchbase Enterprise vs Nagne SEC EDGAR Form D</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="text-slate-400 border-b border-slate-800">
+            <tr><th class="py-2.5 pr-4">Option</th><th class="py-2.5 pr-4">Pricing</th><th class="py-2.5 pr-4">Coverage &amp; Tradeoffs</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80">
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Crunchbase Basic API</td><td class="py-3 pr-4 font-mono text-emerald-400">Discontinued</td><td class="py-3 pr-4 text-slate-300">No new API keys issued</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Crunchbase Enterprise</td><td class="py-3 pr-4 font-mono text-emerald-400">$20,000/yr median (Vendr)</td><td class="py-3 pr-4 text-slate-300">Full investor names &amp; valuations, annual contract</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Nagne b2b-buying-signals</td><td class="py-3 pr-4 font-mono text-emerald-400">$6.00/1k Free ($4.20 Gold)</td><td class="py-3 pr-4 text-slate-300">129/200 Form D matches, 36/200 public tickers, 157/200 ATS</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Honest Scope Note</td><td class="py-3 pr-4 font-mono text-emerald-400">Public US filings only</td><td class="py-3 pr-4 text-slate-300">Returns SEC Form D counts, dates &amp; URLs (no VC cap tables)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">Enrich Domains with SEC EDGAR Tickers &amp; Form D Filings</h2>
+        <button type="button" onclick="copySnippet()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Copy</button>
+      </div>
+      <pre id="sub-snippet" class="rounded-2xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-emerald-300 overflow-x-auto">curl -s -X POST &quot;https://nagne--b2b-buying-signals.apify.actor/run&quot; \
+  -H &quot;Authorization: Bearer $APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;domains&quot;:[&quot;stripe.com&quot;,&quot;ramp.com&quot;,&quot;perplexity.ai&quot;,&quot;scale.com&quot;],&quot;includeSecSignals&quot;:true,&quot;includeGleif&quot;:true}'</pre>
+    </section>
+
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-extrabold">FAQ</h2>
+      <div class="space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-100">Does SEC Form D include investor names and valuation?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">No. SEC Form D notices disclose issuer identity, filing count, latest filing date, state, and EDGAR filing URL. Nagne pairs that with live 7-ATS hiring surge data as a practical Crunchbase Basic replacement.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-100">How accurate are Form D brand-token matches?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">In the 200-company benchmark, 129/200 matched Form D notices and 36/200 matched public tickers. Short generic brand names can match similarly named funds, so inspect secFilingUrl for regulated diligence.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-100">Are retries double-billed inside automated workflows?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">No. Pass an optional idempotencyKey to guarantee 24-hour deduplication on automated retries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <div class="text-xs font-bold uppercase tracking-wide text-slate-400">More API-Refugee &amp; Automation Guides</div>
+      <div class="flex flex-wrap gap-2"><a href="../clearbit-logo-alternative/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">CLEARBIT LOGO API REPLACEMENT</a><a href="../opencorporates-gleif-lei-alternative/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">OPENCORPORATES &amp; GLEIF LEI ALT</a><a href="../clay-waterfall-enrichment-calculator/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">CLAY WATERFALL SAVINGS CALCULATOR</a><a href="../7-ats-jobs-api-greenhouse-ashby-workable/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">7-ATS JOBS API · 25,344 LIVE JOBS</a><a href="../n8n-b2b-enrichment-workflows/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">5 MIT N8N WORKFLOW TEMPLATES</a></div>
+    </section>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold opacity-0 pointer-events-none transition-opacity">Copied!</div>
+  <script>
+    function copySnippet() {
+      const txt = document.getElementById('sub-snippet').textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const t = document.getElementById('toast');
+        t.style.opacity = '1';
+        setTimeout(() => { t.style.opacity = '0'; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>

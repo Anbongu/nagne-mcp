@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nagne — Pure-HTTP B2B Buying Signals (7-ATS, Clearbit Alt, GLEIF) & Pan-Asia MCP Suite</title>
-  <meta name="description" content="Zero-install Cloud MCP (/mcp) & OpenAPI 3.1 APIs benchmarked on 200 real tech companies: 100% hit rate, 157/200 live 7-ATS boards (25,344 jobs), Clearbit-alt logos, OpenCorporates/GLEIF LEI, SEC Form D, and 88.9%-96.1% savings vs Clay." />
+  <title>Nagne — Free Live B2B Domain &amp; ATS Signal Scanner + Pure-HTTP MCP Suite</title>
+  <meta name="description" content="Scan any company domain live with zero signup (DNS SaaS stack, DMARC, GLEIF LEI &amp; 4-ATS jobs in 1-2s). Upgrade to 7-ATS, SEC Form D, Clearbit-alt logos &amp; bulk Clay/n8n APIs at $6/1k ($0 no-hit)." />
   <link rel="canonical" href="https://anbongu.github.io/nagne-mcp/" />
-  <meta property="og:title" content="Nagne MCP & OpenAPI 3.1 Suite — 200-Company Live Benchmark" />
-  <meta property="og:description" content="Pure-HTTP B2B Buying Signals, 7-ATS Jobs API, Pan-Asia Crypto Arbitrage, Olive Young/Sasa K-Beauty & Weverse K-Pop FX. $0.00 on empty/no-hit, x402 USDC ready." />
+  <meta property="og:title" content="Free Live B2B Domain &amp; ATS Signal Scanner — Nagne MCP Suite" />
+  <meta property="og:description" content="Zero-signup browser DNS + GLEIF LEI + ATS scanner plus 200-company benchmark &amp; 1-click Apify Server Actors ($6/1k, $0 no-hit, x402 USDC ready)." />
   <meta property="og:url" content="https://anbongu.github.io/nagne-mcp/" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,9 +25,9 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Nagne MCP & Server Actor Suite",
+        "name": "Nagne Live Domain Scanner & MCP Server Suite",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Cross-platform (Cloud Streamable-HTTP MCP, stdio, OpenAPI 3.1)",
+        "operatingSystem": "Web Browser, Cloud Streamable-HTTP MCP, stdio, OpenAPI 3.1",
         "softwareVersion": "3.0.0",
         "url": "https://anbongu.github.io/nagne-mcp/",
         "codeRepository": "https://github.com/Anbongu/nagne-mcp",
@@ -36,13 +36,13 @@
           "@type": "Offer",
           "price": "0.00",
           "priceCurrency": "USD",
-          "description": "Free preview mode and $0.00 on empty/no-hit records; Pay-Per-Event from $2.00 to $6.00 per 1,000 valid records."
+          "description": "Free no-signup browser scanner & 15-record Apify eval trial; Pay-Per-Event from $2.00 to $6.00 per 1,000 valid records ($0.00 no-hit)."
         }
       },
       {
         "@type": "Dataset",
         "name": "Nagne 200-Company Live B2B Buying Signals Benchmark",
-        "description": "Live Pure-HTTP + DNS benchmark across 200 real tech domains (100 global unicorns + 100 growth B2B companies): 200/200 hits, 157/200 7-ATS boards, 25,344 open jobs, 168/200 logos, 135/200 GLEIF LEIs, 129/200 SEC Form D filings.",
+        "description": "Live Pure-HTTP + DNS benchmark across 200 real tech domains (100 unicorns + 100 growth B2B): 200/200 hits, 157/200 7-ATS boards, 25,344 open jobs, 168/200 logos, 135/200 GLEIF LEIs, 129/200 SEC Form D filings.",
         "url": "https://anbongu.github.io/nagne-mcp/benchmark-200.json",
         "creator": { "@type": "Organization", "name": "Nagne", "url": "https://apify.com/nagne" },
         "license": "https://opensource.org/licenses/MIT",
@@ -53,18 +53,13 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Can I scan a company domain for DNS SaaS stack, GLEIF LEI, and ATS jobs without signing up?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Live Domain & ATS Signal Scanner runs directly in your browser using public CORS-enabled DNS-over-HTTPS (Google/Cloudflare), GLEIF LEI, and Greenhouse/Ashby/Lever/SmartRecruiters APIs at $0.00." }
+          },
+          {
+            "@type": "Question",
             "name": "How much cheaper is Nagne B2B Buying Signals compared to Clay native waterfalls?",
             "acceptedAnswer": { "@type": "Answer", "text": "Nagne b2b-buying-signals costs $6.00 per 1,000 hit companies on FREE tier ($4.20 on Gold) with $0.00 for no-hit domains, saving 88.9% to 96.1% versus Clay native waterfalls ($54 to $154 per 1,000)." }
-          },
-          {
-            "@type": "Question",
-            "name": "Does Nagne replace Clearbit Logo API, OpenCorporates, and Crunchbase Basic?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. In a 200-company live benchmark, Nagne extracted 168/200 homepage Clearbit-replacement logoUrls, 135/200 GLEIF LEI corporate registry records, and 129/200 SEC EDGAR Form D funding filings alongside 157/200 live 7-ATS career boards." }
-          },
-          {
-            "@type": "Question",
-            "name": "Can AI agents connect without installing anything locally?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. All 5 Nagne Server Actors expose native Streamable-HTTP MCP at https://nagne--<actor>.apify.actor/mcp and OpenAPI 3.1 specs at /openapi.json, supporting both standard APIFY_TOKEN and x402 Base USDC prepaid tokens via agi.apify.com." }
           }
         ]
       }
@@ -73,59 +68,162 @@
   </script>
 </head>
 <body class="antialiased min-h-screen">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-    <!-- Hero -->
-    <header class="card rounded-3xl p-6 sm:p-10 space-y-6">
+    <!-- Compact High-Conversion Hero -->
+    <header class="card rounded-3xl p-6 sm:p-8 space-y-5">
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">VERIFIED APIFY PUBLISHER · 5/5 LIVE</span>
-        <span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">NATIVE CLOUD /mcp &amp; OPENAPI 3.1</span>
+        <span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30">ZERO-SIGNUP LIVE BROWSER SCANNER</span>
         <span class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">x402 BASE USDC READY</span>
       </div>
-      <div class="space-y-3 max-w-4xl">
+      <div class="space-y-2.5 max-w-4xl">
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          Pure-HTTP B2B Buying Signals &amp; Pan-Asia Market Alpha for AI Agents
+          Live B2B Domain &amp; ATS Signal Scanner
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-          Replace sunset APIs (<strong>Clearbit Logo</strong>, <strong>OpenCorporates free tier</strong>, <strong>Crunchbase Basic</strong>) and cut <strong>Clay waterfall bills by 88.9%–96.1%</strong>. Zero headless browsers, zero proxies, zero LLM hallucinations, and <strong>$0.00 on empty/no-hit calls</strong>.
+        <p class="text-slate-300 text-sm sm:text-lg leading-relaxed">
+          Test any company domain right now in your browser (<strong>$0.00, no login</strong>). Replace <strong>Clearbit Logo</strong>, <strong>OpenCorporates free tier</strong> &amp; <strong>Crunchbase Basic</strong>, and cut <strong>Clay waterfall bills by 88.9%–96.1%</strong>.
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a href="https://apify.com/nagne/b2b-buying-signals" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20">Run Free 15-Record Trial (B2B Signals) &#x2197;</a>
-        <a href="https://apify.com/nagne/career-site-jobs-api" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition">Run 7-ATS Jobs Scraper API &#x2197;</a>
-        <a href="https://apify.com/nagne" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm transition">All 5 Apify APIs &#x2197;</a>
-        <a href="https://github.com/Anbongu/nagne-mcp" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm transition">GitHub &amp; n8n Templates &#x2197;</a>
-        <a href="https://agi.apify.com" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs flex items-center transition">x402 USDC Prepaid &#x2197;</a>
-      </div>
-      <!-- KPI Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-          <div class="text-xs text-slate-400">200-Company Live Hits</div>
-          <div class="text-2xl font-extrabold mt-1 text-emerald-400">200 / 200 (100%)</div>
-          <div class="text-xs text-slate-400 font-mono mt-0.5">1,479ms median / domain</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-          <div class="text-xs text-slate-400">7-ATS Live Boards</div>
-          <div class="text-2xl font-extrabold mt-1">157 / 200 (78.5%)</div>
-          <div class="text-xs text-slate-400 font-mono mt-0.5">25,344 open · 6,906 new 7d</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-          <div class="text-xs text-slate-400">API-Refugee Coverage</div>
-          <div class="text-2xl font-extrabold mt-1">168 / 135 / 129</div>
-          <div class="text-xs text-slate-400 font-mono mt-0.5">Logos · GLEIF LEI · Form D</div>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
-          <div class="text-xs text-slate-400">Savings vs Clay Native</div>
-          <div class="text-2xl font-extrabold mt-1 text-amber-400">88.9% – 96.1%</div>
-          <div class="text-xs text-slate-400 font-mono mt-0.5">$6/1k Free · $4.20/1k Gold</div>
-        </div>
+        <a href="https://console.apify.com/create-task-from-example/bAaPJFVR7IHI8lQve" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20">1-Click Run 15-Record Trial (Apify Console) &#x2197;</a>
+        <a href="https://console.apify.com/create-task-from-example/LGDf6PQgP1Bqfjui2" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition">1-Click Run 7-ATS Jobs Feed &#x2197;</a>
+        <a href="https://github.com/Anbongu/nagne-mcp/blob/main/n8n/README.md" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm transition">5 MIT n8n Workflows &#x2197;</a>
+        <a href="https://apify.com/nagne" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-sm transition">Apify Store &#x2197;</a>
       </div>
     </header>
 
+    <!-- ZERO-COST LIVE BROWSER DOMAIN & ATS SIGNAL SCANNER -->
+    <section id="scanner" class="card rounded-3xl p-6 sm:p-8 space-y-5 border-emerald-500/40 shadow-xl shadow-emerald-950/30">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wide text-emerald-400">Live Browser Engine · $0.00 Server Cost · No Signup</span>
+          <h2 class="text-2xl font-extrabold mt-0.5">Scan Any Company Domain Live (1–2s)</h2>
+          <p class="text-xs text-slate-400 mt-1">Queries Google/Cloudflare DNS-over-HTTPS (TXT/MX/DMARC), official GLEIF LEI API, and Greenhouse / Ashby / Lever / SmartRecruiters directly from your browser.</p>
+        </div>
+        <div id="scan-status" class="text-xs font-mono text-slate-400 shrink-0">Ready</div>
+      </div>
+
+      <form id="scan-form" class="flex flex-col sm:flex-row gap-2.5" onsubmit="handleScanSubmit(event)">
+        <input id="scan-domain" type="text" value="stripe.com" placeholder="Enter any domain (e.g. stripe.com, linear.app, ramp.com)" class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-slate-100 font-mono text-sm focus:outline-none focus:border-emerald-500" />
+        <button id="scan-btn" type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shrink-0 transition">Scan Live (Free)</button>
+      </form>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-400">Try instantly:</span>
+        <button type="button" onclick="quickScan('stripe.com')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">stripe.com</button>
+        <button type="button" onclick="quickScan('linear.app')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">linear.app</button>
+        <button type="button" onclick="quickScan('ramp.com')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">ramp.com</button>
+        <button type="button" onclick="quickScan('clay.com')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">clay.com</button>
+        <button type="button" onclick="quickScan('anthropic.com')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">anthropic.com</button>
+        <button type="button" onclick="quickScan('figma.com')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono">figma.com</button>
+      </div>
+
+      <!-- Live Scan Output -->
+      <div id="scan-result" class="hidden space-y-4 pt-2 border-t border-slate-800">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+            <div class="text-xs text-slate-400">Preview Signal Score</div>
+            <div id="res-score" class="text-2xl font-extrabold font-mono text-emerald-400 mt-1">--</div>
+            <div id="res-tier" class="text-xs font-mono text-slate-300 mt-0.5">--</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+            <div class="text-xs text-slate-400">Live ATS Career Board</div>
+            <div id="res-jobs" class="text-2xl font-extrabold font-mono mt-1">--</div>
+            <div id="res-ats" class="text-xs font-mono text-blue-400 mt-0.5">--</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+            <div class="text-xs text-slate-400">Email &amp; DMARC Posture</div>
+            <div id="res-email" class="text-base font-bold mt-1.5">--</div>
+            <div id="res-dmarc" class="text-xs font-mono text-slate-400 mt-0.5">--</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+            <div class="text-xs text-slate-400">GLEIF Corporate LEI</div>
+            <div id="res-lei" class="text-xs font-bold font-mono mt-1.5 break-all">--</div>
+            <div id="res-legal" class="text-[11px] text-slate-400 mt-0.5 truncate">--</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="font-bold text-slate-200">DNS-Verified Paid SaaS &amp; Ad Platforms</div>
+            <div id="res-stack" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
+            <div class="font-bold text-slate-200">Sample Live Open Roles</div>
+            <ul id="res-titles" class="space-y-1 text-slate-300 font-mono text-[11px]"></ul>
+          </div>
+        </div>
+
+        <!-- Conversion Bridge -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 pt-1">
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700 space-y-1.5 text-xs">
+            <div class="font-bold text-emerald-400">Browser Live Preview (Included Free Above)</div>
+            <p class="text-slate-400">1 domain at a time · Google/Cloudflare DoH TXT/MX/DMARC · GLEIF LEI · 4 CORS ATS APIs (Greenhouse, Ashby, Lever, SmartRecruiters).</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/40 space-y-1.5 text-xs">
+            <div class="font-bold text-emerald-300">Unlock Full Server Actor Depth ($6/1k Free · $4.20 Gold · $0 No-Hit)</div>
+            <p class="text-slate-300">Adds <strong>Workable, Recruitee &amp; BreezyHR /careers crawl</strong>, <strong>SEC EDGAR Form D &amp; Tickers</strong>, <strong>Clearbit-alt logoUrl + socials + web pixels</strong>, <strong>24h idempotencyKey dedupe</strong>, and <strong>15–500 domain batches</strong>.</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-bold text-slate-200">Ready-to-Paste Clay HTTP API Body for <span id="res-domain-label" class="font-mono text-emerald-400">stripe.com</span></div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyScannedClay()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">Copy Clay Payload</button>
+              <a href="https://console.apify.com/create-task-from-example/bAaPJFVR7IHI8lQve" target="_blank" rel="noreferrer" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Run Full 15-Record Trial on Apify Console &#x2197;</a>
+            </div>
+          </div>
+          <pre id="res-clay-snippet" class="text-[11px] font-mono text-emerald-300 overflow-x-auto"></pre>
+        </div>
+      </div>
+    </section>
+
     <!-- 5 Flagship APIs -->
     <section class="space-y-4">
-      <h2 class="text-2xl font-extrabold">5 Live Server Actors (Native Streamable-HTTP <code class="font-mono text-xl">/mcp</code> + OpenAPI 3.1)</h2>
+      <h2 class="text-2xl font-extrabold">5 Live Server Actors (Native Streamable-HTTP <code class="font-mono text-xl">/mcp</code> + 1-Click Console)</h2>
       <div id="api-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 6 Dedicated Guides & API-Refugee Comparisons -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 class="text-2xl font-extrabold">API-Refugee Guides &amp; Comparison Calculators</h2>
+        <span class="text-xs text-slate-400">Dedicated landing pages built from our 200-company live benchmark</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        <a href="./clearbit-logo-alternative/" class="card rounded-2xl p-4 hover:border-emerald-500/60 transition block space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-400 tracking-wide">CLEARBIT LOGO API REPLACEMENT</div>
+          <div class="font-bold text-sm text-slate-100 leading-snug">Clearbit Logo API Alternative (Free & Pure-HTTP, 168/200 Hit Rate)</div>
+          <div class="text-xs text-slate-400 leading-relaxed">Replace the sunset Clearbit Logo API (Dec 8, 2025) with Pure-HTTP homepage logoUrl, socials, GLEIF LEI & DNS tech stack at $6/1k hits ($0 no-hit).</div>
+        </a>
+        <a href="./opencorporates-gleif-lei-alternative/" class="card rounded-2xl p-4 hover:border-emerald-500/60 transition block space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-400 tracking-wide">OPENCORPORATES & GLEIF LEI ALT</div>
+          <div class="font-bold text-sm text-slate-100 leading-snug">OpenCorporates Free Tier Alternative: GLEIF LEI + Company Enrichment API</div>
+          <div class="text-xs text-slate-400 leading-relaxed">Replace OpenCorporates (£2,250/yr minimum) with public GLEIF LEI verification, legal entity status, SEC EDGAR tickers & DNS tech stack at $6/1k hits.</div>
+        </a>
+        <a href="./sec-form-d-crunchbase-alternative/" class="card rounded-2xl p-4 hover:border-emerald-500/60 transition block space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-400 tracking-wide">CRUNCHBASE BASIC ALT · SEC FORM D</div>
+          <div class="font-bold text-sm text-slate-100 leading-snug">Crunchbase Basic API Alternative: SEC EDGAR Form D Funding Signals</div>
+          <div class="text-xs text-slate-400 leading-relaxed">Replace the discontinued Crunchbase Basic API ($20,000/yr Enterprise median) with US SEC EDGAR Form D funding notices, tickers & 7-ATS hiring intent at $6/1k.</div>
+        </a>
+        <a href="./clay-waterfall-enrichment-calculator/" class="card rounded-2xl p-4 hover:border-emerald-500/60 transition block space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-400 tracking-wide">CLAY WATERFALL SAVINGS CALCULATOR</div>
+          <div class="font-bold text-sm text-slate-100 leading-snug">Clay Waterfall Enrichment Cost Calculator (Cut $54-$154/1k to $4.20-$6/1k)</div>
+          <div class="text-xs text-slate-400 leading-relaxed">Interactive Clay waterfall cost calculator: replace 4-5 native Clay/Claygent columns with 1 Pure-HTTP + DNS call and save 88.9% to 96.1% per 1,000 domains.</div>
+        </a>
+        <a href="./7-ats-jobs-api-greenhouse-ashby-workable/" class="card rounded-2xl p-4 hover:border-emerald-500/60 transition block space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-400 tracking-wide">7-ATS JOBS API · 25,344 LIVE JOBS</div>
+          <div class="font-bold text-sm text-slate-100 leading-snug">7-ATS Jobs API: Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee & BreezyHR</div>
+          <div class="text-xs text-slate-400 leading-relaxed">Unified Pure-HTTP 7-ATS job listings API with raw domain auto-discovery & USD salaries. Empirical 200-company study: Ashby beat Greenhouse 3:1 in growth B2B.</div>
+        </a>
+        <a href="./n8n-b2b-enrichment-workflows/" class="card rounded-2xl p-4 hover:border-emerald-500/60 transition block space-y-1.5">
+          <div class="text-[11px] font-bold text-emerald-400 tracking-wide">5 MIT N8N WORKFLOW TEMPLATES</div>
+          <div class="font-bold text-sm text-slate-100 leading-snug">5 Free MIT n8n Workflows: B2B Buying Signals, 7-ATS Jobs & Pan-Asia Arbitrage</div>
+          <div class="text-xs text-slate-400 leading-relaxed">Import 5 MIT-licensed n8n workflow JSONs powered by Pure-HTTP APIs ($6/1k vs $140-$260/1k multi-module stacks). Zero browsers, zero proxies, $0 on dead domains.</div>
+        </a>
+      </div>
     </section>
 
     <!-- Interactive Cost Calculator -->
@@ -143,7 +241,7 @@
       <input id="calc-slider" type="range" min="1000" max="250000" step="1000" value="10000" class="w-full accent-blue-500" oninput="updateCalc()" />
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
         <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
-          <div class="text-xs text-emerald-300">Nagne Direct (Free / Gold)</div>
+          <div class="text-xs text-emerald-300">Nagne Direct (Gold / Free)</div>
           <div id="calc-nagne" class="text-xl font-extrabold font-mono text-emerald-400 mt-1">$42 – $60/mo</div>
           <div class="text-xs text-slate-400 mt-0.5">$0.00 for no-hit domains</div>
         </div>
@@ -170,9 +268,9 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h2 class="text-2xl font-extrabold">200-Company Live Benchmark Explorer</h2>
-          <p class="text-sm text-slate-400">100 global unicorns + 100 growth/mid-market B2B companies tested live in <strong>81.83s</strong> (0 proxies, 0 LLMs).</p>
+          <p class="text-sm text-slate-400">100 global unicorns + 100 growth B2B startups tested live in <strong>81.83s</strong> (0 proxies, 0 LLMs). Growth B2B flipped Greenhouse 3:1 for Ashby (44 vs 14).</p>
         </div>
-        <a href="./benchmark-200.json" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono border border-slate-700 bg-slate-800 hover:bg-slate-700 transition">Download benchmark-200.json ↗</a>
+        <a href="./benchmark-200.json" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-mono border border-slate-700 bg-slate-800 hover:bg-slate-700 transition">Download benchmark-200.json &#x2197;</a>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="space-y-3">
@@ -227,21 +325,24 @@
       </div>
     </section>
 
-    <!-- Glama & AI Citation Footer -->
+    <!-- Directory Backlinks & AI Citation Footer -->
     <footer class="card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-slate-400">
       <div class="space-y-1">
-        <div class="font-semibold text-slate-200">Glama MCP Directory &amp; Online Inspector</div>
+        <div class="font-semibold text-slate-200">Verified MCP Directories &amp; Online Inspector</div>
         <div>
-          Browse all tool schemas, inspect quality score, and test live via
-          <a href="https://glama.ai/mcp/servers/Anbongu/nagne-mcp" target="_blank" rel="noreferrer" class="text-blue-400 hover:underline">Glama MCP Listing</a>
-          or
-          <a href="https://glama.ai/mcp/inspector" target="_blank" rel="noreferrer" class="text-blue-400 hover:underline">MCP Inspector</a>.
-          AI crawlers: <a href="./llms.txt" class="text-blue-400 hover:underline">llms.txt</a> · <a href="./llms-full.txt" class="text-blue-400 hover:underline">llms-full.txt</a> · <a href="./sitemap.xml" class="text-blue-400 hover:underline">sitemap.xml</a>
+          <a href="https://glama.ai/mcp/servers/Anbongu/nagne-mcp" target="_blank" rel="noreferrer" class="text-blue-400 hover:underline">Glama (Grade A)</a> ·
+          <a href="https://www.tensorblock.co/mcp/servers/github-anbongu-nagne-mcp-7d45b3f8" target="_blank" rel="noreferrer" class="text-blue-400 hover:underline">TensorBlock Index</a> ·
+          <a href="https://glama.ai/mcp/inspector" target="_blank" rel="noreferrer" class="text-blue-400 hover:underline">MCP Inspector</a> ·
+          <a href="./llms.txt" class="text-blue-400 hover:underline">llms.txt</a> ·
+          <a href="./llms-full.txt" class="text-blue-400 hover:underline">llms-full.txt</a> ·
+          <a href="./sitemap.xml" class="text-blue-400 hover:underline">sitemap.xml</a>
         </div>
       </div>
-      <a href="https://glama.ai/mcp/servers/Anbongu/nagne-mcp" target="_blank" rel="noreferrer">
-        <img src="https://glama.ai/mcp/servers/Anbongu/nagne-mcp/badges/score.svg" alt="Anbongu/nagne-mcp MCP server on Glama" />
-      </a>
+      <div class="flex items-center gap-3">
+        <a href="https://glama.ai/mcp/servers/Anbongu/nagne-mcp" target="_blank" rel="noreferrer">
+          <img src="https://glama.ai/mcp/servers/Anbongu/nagne-mcp/badges/score.svg" alt="Anbongu/nagne-mcp MCP server on Glama" />
+        </a>
+      </div>
     </footer>
   </div>
 
@@ -250,15 +351,245 @@
   <script>
     const BENCH = {"benchmarkedAt":"2026-12-25T07:41:27.430Z","version":"v4-7ats-api-refugee","b2bBuyingSignals":{"totalWallSecs":81.83,"combined200":{"domainsTested":200,"hits":200,"hitRatePct":100,"medianPerDomainMs":1479,"p95PerDomainMs":3631,"meanPerDomainMs":1742,"atsBoardsMatched":157,"atsMatchRatePct":78.5,"atsProviderBreakdown":{"greenhouse":74,"ashby":63,"smartrecruiters":8,"lever":7,"workable":3,"recruitee":1,"breezy":1},"totalOpenJobsCaptured":25344,"totalNew7dJobsCaptured":6906,"dnsVerifiedSaasCompanies":199,"dnsPaidAdVerifiedCompanies":9,"webPixelDetectedCompanies":117,"secPublicMatchedCompanies":36,"secFormDMatchedCompanies":129,"gleifLeiMatchedCompanies":135,"gleifWithRegNumberOrDate":135,"logoExtractedCompanies":168,"linkedinExtractedCompanies":161,"githubExtractedCompanies":92,"xExtractedCompanies":164,"intentTiers":{"SURGING":87,"ACTIVE":60,"WARM":48,"QUIET":5,"NO_HIT":0}},"cohortA_unicorns100":{"domainsTested":100,"hits":100,"hitRatePct":100,"medianPerDomainMs":1451,"p95PerDomainMs":3712,"meanPerDomainMs":1703,"atsBoardsMatched":90,"atsMatchRatePct":90,"atsProviderBreakdown":{"greenhouse":60,"ashby":19,"smartrecruiters":6,"lever":4,"workable":1},"totalOpenJobsCaptured":22307,"totalNew7dJobsCaptured":6486,"dnsVerifiedSaasCompanies":99,"dnsPaidAdVerifiedCompanies":1,"webPixelDetectedCompanies":60,"secPublicMatchedCompanies":35,"secFormDMatchedCompanies":78,"gleifLeiMatchedCompanies":80,"gleifWithRegNumberOrDate":80,"logoExtractedCompanies":78,"linkedinExtractedCompanies":77,"githubExtractedCompanies":31,"xExtractedCompanies":77,"intentTiers":{"SURGING":66,"ACTIVE":21,"WARM":13,"QUIET":0,"NO_HIT":0}},"cohortB_midmarket100":{"domainsTested":100,"hits":100,"hitRatePct":100,"medianPerDomainMs":1525,"p95PerDomainMs":3576,"meanPerDomainMs":1781,"atsBoardsMatched":67,"atsMatchRatePct":67,"atsProviderBreakdown":{"ashby":44,"smartrecruiters":2,"greenhouse":14,"workable":2,"lever":3,"recruitee":1,"breezy":1},"totalOpenJobsCaptured":3037,"totalNew7dJobsCaptured":420,"dnsVerifiedSaasCompanies":100,"dnsPaidAdVerifiedCompanies":8,"webPixelDetectedCompanies":57,"secPublicMatchedCompanies":1,"secFormDMatchedCompanies":51,"gleifLeiMatchedCompanies":55,"gleifWithRegNumberOrDate":55,"logoExtractedCompanies":90,"linkedinExtractedCompanies":84,"githubExtractedCompanies":61,"xExtractedCompanies":87,"intentTiers":{"SURGING":21,"ACTIVE":39,"WARM":35,"QUIET":5,"NO_HIT":0}},"v1VsV2ComparisonCohortA":{"v1HitRatePct":100,"v2HitRatePct":100,"v1AtsMatched":89,"v2AtsMatched":90,"atsDelta":1,"v1OpenJobs":22439,"v2OpenJobs":22307,"v1MedianMs":1253,"v2MedianMs":1451,"v1Logos":73,"v2Logos":78,"v1Gleif":80,"v2Gleif":80,"v1FormD":80,"v2FormD":78},"costComparisonVsIncumbents":{"nagneB2bPpeFreePer1kUsd":6,"nagneB2bPpeGoldPer1kUsd":4.2,"nagneNoHitCostUsd":0,"clayNativeWaterfallPer1kUsd":"54.00 - 154.00","savingsVsClayPct":"88.9% - 96.1%","clearbitLogoStatus":"Sunset (Dec 8, 2025) — replaced via homepage JSON-LD/icon/og:image","openCorporatesAnnualFloor":"GBP 2,250/yr (~$2,850/yr, 500 calls/mo) vs $0.006/hit GLEIF/SEC","crunchbaseEnterpriseMedian":"$20,000/yr (Basic API discontinued) vs $0.006/hit SEC Form D"},"top15SurgingCompanies":[{"domain":"twilio.com","companyName":"Twilio","cohort":"A_UNICORN","score":88,"tier":"SURGING","atsProvider":"greenhouse","openJobs":111,"new7d":64,"dnsStackCount":5,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":"TWLO","formDCount":5,"hasLei":true},{"domain":"scale.com","companyName":"Scale AI","cohort":"A_UNICORN","score":87,"tier":"SURGING","atsProvider":"greenhouse","openJobs":145,"new7d":13,"dnsStackCount":6,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":null,"formDCount":4,"hasLei":true},{"domain":"datadoghq.com","companyName":"Datadog","cohort":"A_UNICORN","score":86,"tier":"SURGING","atsProvider":"greenhouse","openJobs":375,"new7d":35,"dnsStackCount":5,"hasLogo":true,"hasLinkedin":true,"hasGithub":true,"hasX":true,"secTicker":"DDOG","formDCount":5,"hasLei":true},{"domain":"cohere.com","companyName":"Cohere","cohort":"B_GROWTH","score":86,"tier":"SURGING","atsProvider":"ashby","openJobs":141,"new7d":15,"dnsStackCount":5,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":null,"formDCount":29,"hasLei":true},{"domain":"klaviyo.com","companyName":"Klaviyo","cohort":"A_UNICORN","score":86,"tier":"SURGING","atsProvider":"greenhouse","openJobs":114,"new7d":20,"dnsStackCount":5,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":"KVYO","formDCount":3,"hasLei":false},{"domain":"doordash.com","companyName":"DoorDash","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"greenhouse","openJobs":395,"new7d":80,"dnsStackCount":6,"hasLogo":false,"hasLinkedin":false,"hasGithub":false,"hasX":false,"secTicker":"DASH","formDCount":22,"hasLei":true},{"domain":"roblox.com","companyName":"Roblox","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"greenhouse","openJobs":255,"new7d":15,"dnsStackCount":6,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":"RBLX","formDCount":10,"hasLei":true},{"domain":"airbnb.com","companyName":"Airbnb","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"greenhouse","openJobs":198,"new7d":54,"dnsStackCount":7,"hasLogo":false,"hasLinkedin":false,"hasGithub":false,"hasX":false,"secTicker":"ABNB","formDCount":19,"hasLei":true},{"domain":"ramp.com","companyName":"Ramp","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"ashby","openJobs":178,"new7d":6,"dnsStackCount":7,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":null,"formDCount":43,"hasLei":true},{"domain":"lyft.com","companyName":"Lyft","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"greenhouse","openJobs":154,"new7d":29,"dnsStackCount":6,"hasLogo":false,"hasLinkedin":false,"hasGithub":false,"hasX":false,"secTicker":"LYFT","formDCount":15,"hasLei":true},{"domain":"perplexity.ai","companyName":"Perplexity","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"ashby","openJobs":152,"new7d":6,"dnsStackCount":7,"hasLogo":true,"hasLinkedin":false,"hasGithub":false,"hasX":false,"secTicker":null,"formDCount":48,"hasLei":true},{"domain":"pinterest.com","companyName":"Pinterest","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"greenhouse","openJobs":139,"new7d":138,"dnsStackCount":4,"hasLogo":false,"hasLinkedin":false,"hasGithub":false,"hasX":false,"secTicker":"PINS","formDCount":11,"hasLei":true},{"domain":"gusto.com","companyName":"Gusto","cohort":"A_UNICORN","score":85,"tier":"SURGING","atsProvider":"greenhouse","openJobs":87,"new7d":26,"dnsStackCount":6,"hasLogo":false,"hasLinkedin":false,"hasGithub":false,"hasX":false,"secTicker":null,"formDCount":25,"hasLei":true},{"domain":"gitlab.com","companyName":"GitLab","cohort":"A_UNICORN","score":84,"tier":"SURGING","atsProvider":"greenhouse","openJobs":246,"new7d":246,"dnsStackCount":5,"hasLogo":true,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":"GTLB","formDCount":2,"hasLei":true},{"domain":"robinhood.com","companyName":"Robinhood","cohort":"A_UNICORN","score":84,"tier":"SURGING","atsProvider":"greenhouse","openJobs":218,"new7d":52,"dnsStackCount":5,"hasLogo":false,"hasLinkedin":true,"hasGithub":false,"hasX":true,"secTicker":null,"formDCount":34,"hasLei":true}]},"careerSiteJobsApi":{"boardsQueried":20,"totalJobsScanned":3101,"returnedCount":250,"providersSeen":["greenhouse","ashby","lever","smartrecruiters","recruitee","breezy"],"providersCount":6,"wallSecs":7.81,"jobsPer1kUsd":3.5,"goldJobsPer1kUsd":2.45,"autoDiscoveryTestedDomains":["theblueground.com","resend.com"]}};
     const APIS = [
-      { slug: 'b2b-buying-signals', title: 'B2B Buying Signals, Clearbit Logo & LEI', price: '$6.00/1k ($0 no-hit)', desc: 'DNS SaaS stack, 7-ATS hiring velocity, SEC Form D, GLEIF LEI, Clearbit-alt logoUrl & socials.' },
-      { slug: 'career-site-jobs-api', title: 'ATS Jobs Search & Career Site API (7-ATS)', price: '$3.50/1k ($0 empty)', desc: 'Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee & BreezyHR + domain auto-discovery.' },
-      { slug: 'nagne-korea-kimchi-premium', title: 'Kimchi Premium & Pan-Asia Crypto Arb', price: '$2.00/1k coins', desc: 'Korea (Upbit/Bithumb), Taiwan (MAX/BitoPro), Thailand (Bitkub) & Japan JVCEA Greenlist vs USD.' },
-      { slug: 'nagne-oliveyoung-trends', title: 'Olive Young & Sasa K-Beauty Arbitrage', price: '$3.00/1k SKUs', desc: '15 K-Beauty categories (EN+USD) cross-checked against Hong Kong Sasa Global (sasa.com).' },
-      { slug: 'nagne-weverse-shop', title: 'Weverse Shop K-Pop Merch & FX API', price: '$5.00/1k items', desc: '160+ K-Pop artists live stock, pre-orders, and actionable USD vs KRW storefront FX savings.' },
+      { slug: 'b2b-buying-signals', taskId: 'bAaPJFVR7IHI8lQve', title: 'B2B Buying Signals, Clearbit Logo & LEI', price: '$6.00/1k ($0 no-hit)', desc: 'DNS SaaS stack, 7-ATS hiring velocity, SEC Form D, GLEIF LEI, Clearbit-alt logoUrl & socials.' },
+      { slug: 'career-site-jobs-api', taskId: 'LGDf6PQgP1Bqfjui2', title: 'ATS Jobs Search & Career Site API (7-ATS)', price: '$3.50/1k ($0 empty)', desc: 'Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee & BreezyHR + domain auto-discovery.' },
+      { slug: 'nagne-korea-kimchi-premium', taskId: 'IqUiqxC0UBqK9eKQo', title: 'Kimchi Premium & Pan-Asia Crypto Arb', price: '$2.00/1k coins', desc: 'Korea (Upbit/Bithumb), Taiwan (MAX/BitoPro), Thailand (Bitkub) & Japan JVCEA Greenlist vs USD.' },
+      { slug: 'nagne-oliveyoung-trends', taskId: '0DjxT4pScAzXrXiLR', title: 'Olive Young & Sasa K-Beauty Arbitrage', price: '$3.00/1k SKUs', desc: '15 K-Beauty categories (EN+USD) cross-checked against Hong Kong Sasa HK (sasa.com).' },
+      { slug: 'nagne-weverse-shop', taskId: 'buhmUFPTYyYNQsYhK', title: 'Weverse Shop K-Pop Merch & FX API', price: '$5.00/1k items', desc: '160+ K-Pop artists live stock, pre-orders, and actionable USD vs KRW storefront FX savings.' },
     ];
 
-    const INTEGRATIONS = [{"id":"npx","label":"Zero-Install stdio (Free Preview)","code":"npx -y github:Anbongu/nagne-mcp"},{"id":"claude","label":"Claude Code Remote /mcp","code":"claude mcp add --transport http nagne-b2b-signals \\\n  https://nagne--b2b-buying-signals.apify.actor/mcp \\\n  --header \"Authorization: Bearer YOUR_APIFY_TOKEN\""},{"id":"cursor","label":"Cursor / Windsurf mcp.json","code":"{\n  \"mcpServers\": {\n    \"nagne-b2b\": {\n      \"type\": \"http\",\n      \"url\": \"https://nagne--b2b-buying-signals.apify.actor/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer YOUR_APIFY_TOKEN\"\n      }\n    },\n    \"nagne-hub-local\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"github:Anbongu/nagne-mcp\"\n      ]\n    }\n  }\n}"},{"id":"openai","label":"OpenAI Responses API (Remote MCP)","code":"await fetch('https://api.openai.com/v1/responses', {\n  method: 'POST',\n  headers: { Authorization: 'Bearer ' + OPENAI_API_KEY, 'Content-Type': 'application/json' },\n  body: JSON.stringify({\n    model: 'gpt-4.1',\n    tools: [{ type: 'mcp', server_label: 'nagne_b2b', server_url: 'https://nagne--b2b-buying-signals.apify.actor/mcp', headers: { Authorization: 'Bearer ' + APIFY_TOKEN } }],\n    input: 'Score stripe.com and ramp.com buying signals.'\n  })\n});"},{"id":"chatgpt","label":"ChatGPT Custom GPT Actions (OpenAPI 3.1)","code":"Import Schema URL:\nhttps://nagne--b2b-buying-signals.apify.actor/openapi.json\nhttps://nagne--career-site-jobs-api.apify.actor/openapi.json\nAuth: Bearer Token (your Apify token or x402 token)"},{"id":"clay","label":"Clay HTTP API (POST /run)","code":"POST https://nagne--b2b-buying-signals.apify.actor/run\nAuthorization: Bearer YOUR_APIFY_TOKEN\nContent-Type: application/json\n\n{\"domain\":\"{{Domain}}\",\"mode\":\"full\",\"idempotencyKey\":\"{{Domain}}-weekly\"}"},{"id":"x402","label":"Autonomous Agent x402 Base USDC","code":"# 1. Get prepaid x402 USDC token (>= $1.00 cap) at https://agi.apify.com\n# 2. Call any Nagne /mcp or /run endpoint with Authorization: Bearer <X402_TOKEN>\ncurl -s -X POST https://nagne--b2b-buying-signals.apify.actor/run \\\n  -H \"Authorization: Bearer $X402_TOKEN\" -H \"Content-Type: application/json\" \\\n  -d '{\"domain\":\"stripe.com\",\"mode\":\"full\"}'"}];
+    const INTEGRATIONS = [{"id":"clay","label":"Clay HTTP API (POST /run)","code":"POST https://nagne--b2b-buying-signals.apify.actor/run\nAuthorization: Bearer YOUR_APIFY_TOKEN\nContent-Type: application/json\n\n{\"domain\":\"{{Domain}}\",\"mode\":\"full\",\"idempotencyKey\":\"{{Domain}}-weekly\"}"},{"id":"claude","label":"Claude Code Remote /mcp","code":"claude mcp add --transport http nagne-b2b-signals \\\n  https://nagne--b2b-buying-signals.apify.actor/mcp \\\n  --header \"Authorization: Bearer YOUR_APIFY_TOKEN\""},{"id":"cursor","label":"Cursor / Windsurf mcp.json","code":"{\n  \"mcpServers\": {\n    \"nagne-b2b\": {\n      \"type\": \"http\",\n      \"url\": \"https://nagne--b2b-buying-signals.apify.actor/mcp\",\n      \"headers\": {\n        \"Authorization\": \"Bearer YOUR_APIFY_TOKEN\"\n      }\n    },\n    \"nagne-hub-local\": {\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"github:Anbongu/nagne-mcp\"\n      ]\n    }\n  }\n}"},{"id":"openai","label":"OpenAI Responses API (Remote MCP)","code":"await fetch('https://api.openai.com/v1/responses', {\n  method: 'POST',\n  headers: { Authorization: 'Bearer ' + OPENAI_API_KEY, 'Content-Type': 'application/json' },\n  body: JSON.stringify({\n    model: 'gpt-4.1',\n    tools: [{ type: 'mcp', server_label: 'nagne_b2b', server_url: 'https://nagne--b2b-buying-signals.apify.actor/mcp', headers: { Authorization: 'Bearer ' + APIFY_TOKEN } }],\n    input: 'Score stripe.com and ramp.com buying signals.'\n  })\n});"},{"id":"chatgpt","label":"ChatGPT Custom GPT Actions (OpenAPI 3.1)","code":"Import Schema URL:\nhttps://nagne--b2b-buying-signals.apify.actor/openapi.json\nhttps://nagne--career-site-jobs-api.apify.actor/openapi.json\nAuth: Bearer Token (your Apify token or x402 token)"},{"id":"npx","label":"Zero-Install stdio (2-Row Sample)","code":"npx -y github:Anbongu/nagne-mcp"},{"id":"x402","label":"Autonomous Agent x402 Base USDC","code":"# 1. Get prepaid x402 USDC token (>= $1.00 cap) at https://agi.apify.com\n# 2. Call any Nagne /mcp or /run endpoint with Authorization: Bearer <X402_TOKEN>\ncurl -s -X POST https://nagne--b2b-buying-signals.apify.actor/run \\\n  -H \"Authorization: Bearer $X402_TOKEN\" -H \"Content-Type: application/json\" \\\n  -d '{\"domain\":\"stripe.com\",\"mode\":\"full\"}'"}];
     let activeInt = INTEGRATIONS[0].id;
+    let lastClayPayload = '';
+
+    const DNS_SAAS_PATTERNS = [
+      ['OpenAI', /openai-domain-verification/i],
+      ['Anthropic', /anthropic-domain-verification/i],
+      ['Atlassian', /atlassian-domain-verification/i],
+      ['GitHub', /github-domain-verification|github-verification/i],
+      ['1Password', /1password-site-verification/i],
+      ['Zoom', /zoom_verify/i],
+      ['Adobe', /adobe-idp-site-verification|adobe-sign-verification/i],
+      ['DocuSign', /docusign=/i],
+      ['HubSpot', /hubspot-developer-verification|_spf\.hubspot|hubspot/i],
+      ['Salesforce', /_spf\.salesforce|salesforce\.com|exacttarget/i],
+      ['Marketo', /mktomail\.com|marketo/i],
+      ['Zendesk', /zendesk\.com|mail\.zendesk/i],
+      ['Stripe', /stripe-verification/i],
+      ['SendGrid', /sendgrid\.net/i],
+      ['Mailgun', /mailgun\.org/i],
+      ['Amazon_SES', /amazonses\.com/i],
+      ['Miro', /miro-verification/i],
+      ['Postman', /postman-domain-verification/i],
+      ['Cloudflare', /cloudflare/i],
+      ['Google_Cloud', /google-site-verification/i],
+      ['Apple_Business', /apple-domain-verification/i],
+      ['Okta', /okta|oktaverify/i],
+      ['Slack', /slack-domain-verification/i],
+      ['Notion', /notion-domain-verification/i],
+      ['Figma', /figma-domain-verification/i],
+      ['Vercel', /vercel-domain-verification/i],
+      ['Linear', /linear-domain-verification/i],
+      ['Klaviyo', /klaviyo/i],
+      ['Segment', /segment-site-verification/i],
+      ['Datadog', /datadog/i],
+      ['Microsoft_365', /ms=|spf\.protection\.outlook\.com/i],
+      ['Snowflake', /snowflake/i],
+    ];
+    const DNS_AD_PATTERNS = [
+      ['Meta_Business', /facebook-domain-verification/i],
+      ['TikTok_Ads', /tiktok-developers-site-verification/i],
+      ['Bing_Ads', /msvalidate/i],
+    ];
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function cleanDomain(raw) {
+      let s = String(raw || '').trim().toLowerCase();
+      s = s.replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0].trim();
+      return s;
+    }
+
+    async function fetchJsonTimeout(url, opts = {}, ms = 4500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { ...opts, signal: ctrl.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function resolveDoh(name, type) {
+      const g = await fetchJsonTimeout('https://dns.google/resolve?name=' + encodeURIComponent(name) + '&type=' + type, {}, 3500);
+      if (g && Array.isArray(g.Answer)) return g.Answer;
+      const cf = await fetchJsonTimeout('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type, {
+        headers: { Accept: 'application/dns-json' }
+      }, 3500);
+      return (cf && Array.isArray(cf.Answer)) ? cf.Answer : [];
+    }
+
+    async function probeCorsAts(slugs) {
+      const now = Date.now();
+      const weekMs = 7 * 24 * 3600 * 1000;
+      const candidates = [];
+      for (const slug of slugs) {
+        candidates.push({ provider: 'greenhouse', slug, fn: async () => {
+          const j = await fetchJsonTimeout('https://boards-api.greenhouse.io/v1/boards/' + encodeURIComponent(slug) + '/jobs', {}, 4500);
+          if (!j || !Array.isArray(j.jobs) || j.jobs.length === 0) return null;
+          const new7d = j.jobs.filter((x) => x.updated_at && (now - Date.parse(x.updated_at)) <= weekMs).length;
+          return { provider: 'greenhouse', slug, count: j.jobs.length, new7d, titles: j.jobs.slice(0, 3).map((x) => x.title) };
+        }});
+        candidates.push({ provider: 'ashby', slug, fn: async () => {
+          const j = await fetchJsonTimeout('https://api.ashbyhq.com/posting-api/job-board/' + encodeURIComponent(slug), {}, 4500);
+          if (!j || !Array.isArray(j.jobs) || j.jobs.length === 0) return null;
+          const new7d = j.jobs.filter((x) => x.publishedAt && (now - Date.parse(x.publishedAt)) <= weekMs).length;
+          return { provider: 'ashby', slug, count: j.jobs.length, new7d, titles: j.jobs.slice(0, 3).map((x) => x.title) };
+        }});
+        candidates.push({ provider: 'lever', slug, fn: async () => {
+          const j = await fetchJsonTimeout('https://api.lever.co/v0/postings/' + encodeURIComponent(slug) + '?mode=json', {}, 4500);
+          if (!Array.isArray(j) || j.length === 0) return null;
+          const new7d = j.filter((x) => x.createdAt && (now - x.createdAt) <= weekMs).length;
+          return { provider: 'lever', slug, count: j.length, new7d, titles: j.slice(0, 3).map((x) => x.text) };
+        }});
+        candidates.push({ provider: 'smartrecruiters', slug, fn: async () => {
+          const j = await fetchJsonTimeout('https://api.smartrecruiters.com/v1/companies/' + encodeURIComponent(slug) + '/postings?limit=25', {}, 4500);
+          if (!j || !Number(j.totalFound || 0)) return null;
+          const list = Array.isArray(j.content) ? j.content : [];
+          return { provider: 'smartrecruiters', slug, count: Number(j.totalFound), new7d: 0, titles: list.slice(0, 3).map((x) => x.name) };
+        }});
+      }
+      const settled = await Promise.all(candidates.map((c) => c.fn()));
+      const hits = settled.filter(Boolean).sort((a, b) => b.count - a.count);
+      return hits[0] || null;
+    }
+
+    async function probeGleif(brand) {
+      const url = 'https://api.gleif.org/api/v1/lei-records?filter%5Bentity.legalName%5D=' + encodeURIComponent(brand) + '&page%5Bsize%5D=5';
+      const j = await fetchJsonTimeout(url, {}, 4500);
+      if (!j || !Array.isArray(j.data) || j.data.length === 0) return null;
+      const bLow = brand.toLowerCase();
+      const best = j.data.find((d) => {
+        const n = String(d.attributes?.entity?.legalName?.name || '').toLowerCase();
+        return n.startsWith(bLow);
+      }) || j.data[0];
+      const ent = best.attributes?.entity || {};
+      return {
+        lei: best.id,
+        legalName: ent.legalName?.name || '',
+        jurisdiction: ent.jurisdiction || '',
+        status: ent.status || '',
+      };
+    }
+
+    async function runLiveScan(rawDomain) {
+      const domain = cleanDomain(rawDomain);
+      const statusEl = document.getElementById('scan-status');
+      const btn = document.getElementById('scan-btn');
+      if (!domain || !domain.includes('.')) {
+        statusEl.textContent = 'Enter a valid domain (e.g. stripe.com)';
+        return;
+      }
+      const t0 = performance.now();
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+      statusEl.textContent = 'Probing DNS + GLEIF + 4 ATS...';
+
+      const baseLabel = domain.split('.')[0];
+      const alphaLabel = baseLabel.replace(/[^a-z0-9]/g, '');
+      const slugs = [...new Set([baseLabel, alphaLabel].filter(Boolean))];
+      const brandWord = baseLabel.replace(/[-_]+/g, ' ');
+
+      const [txtAns, mxAns, dmarcAns, gleif, ats] = await Promise.all([
+        resolveDoh(domain, 'TXT'),
+        resolveDoh(domain, 'MX'),
+        resolveDoh('_dmarc.' + domain, 'TXT'),
+        probeGleif(brandWord),
+        probeCorsAts(slugs),
+      ]);
+
+      const txtJoined = txtAns.map((a) => String(a.data || '')).join(' ');
+      const mxJoined = mxAns.map((a) => String(a.data || '')).join(' ').toLowerCase();
+      const dmarcFound = dmarcAns.some((a) => /v=dmarc1/i.test(String(a.data || '')));
+
+      let emailProvider = 'None detected';
+      if (/google\.com|googlemail\.com/.test(mxJoined)) emailProvider = 'Google Workspace';
+      else if (/outlook\.com|protection\.outlook/.test(mxJoined)) emailProvider = 'Microsoft 365';
+      else if (/protonmail|proton\.ch/.test(mxJoined)) emailProvider = 'ProtonMail';
+      else if (mxAns.length > 0) emailProvider = 'Custom MX';
+
+      const stack = [];
+      for (const [name, re] of DNS_SAAS_PATTERNS) {
+        if (re.test(txtJoined)) stack.push(name);
+      }
+      const ads = [];
+      for (const [name, re] of DNS_AD_PATTERNS) {
+        if (re.test(txtJoined)) ads.push(name);
+      }
+
+      let score = 0;
+      if (ats) score += Math.min(40, 18 + Math.round(Math.log10(ats.count + 1) * 12) + (ats.new7d > 0 ? 8 : 0));
+      if (stack.length > 0) score += Math.min(30, 8 + stack.length * 3);
+      if (dmarcFound) score += 8;
+      if (ads.length > 0) score += 7;
+      if (gleif) score += 15;
+      score = Math.min(100, score);
+      const tier = score >= 70 ? 'SURGING' : score >= 45 ? 'ACTIVE' : score >= 20 ? 'WARM' : score > 0 ? 'QUIET' : 'NO_HIT';
+      const ms = Math.round(performance.now() - t0);
+
+      document.getElementById('res-score').textContent = score + ' / 100';
+      document.getElementById('res-tier').textContent = tier + ' (' + ms + 'ms browser)';
+      document.getElementById('res-jobs').textContent = ats ? (ats.count.toLocaleString() + ' jobs') : '0 (check 7-ATS crawl)';
+      document.getElementById('res-ats').textContent = ats ? (ats.provider + ' · ' + ats.new7d + ' new 7d') : 'Try Server Actor /careers probe';
+      document.getElementById('res-email').textContent = emailProvider;
+      document.getElementById('res-dmarc').textContent = dmarcFound ? 'DMARC enforced (v=DMARC1)' : 'No DMARC TXT found';
+      document.getElementById('res-lei').textContent = gleif ? gleif.lei : 'Not matched by name';
+      document.getElementById('res-legal').textContent = gleif ? (gleif.legalName + ' (' + gleif.jurisdiction + ' · ' + gleif.status + ')') : 'Run Server Actor for fuzzy/SEC match';
+
+      const allBadges = [...stack, ...ads.map((a) => 'AD:' + a)];
+      document.getElementById('res-stack').innerHTML = allBadges.length
+        ? allBadges.map((s) => '<span class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-mono text-[11px] text-emerald-300">' + esc(s) + '</span>').join('')
+        : '<span class="text-slate-500">No public TXT vendor verifications exposed</span>';
+
+      document.getElementById('res-titles').innerHTML = (ats && ats.titles.length)
+        ? ats.titles.map((t) => '<li>&#x2022; ' + esc(t) + '</li>').join('')
+        : '<li class="text-slate-500">Run Server Actor to crawl Workable, Recruitee, BreezyHR &amp; /careers links</li>';
+
+      document.getElementById('res-domain-label').textContent = domain;
+      lastClayPayload = [
+        'POST https://nagne--b2b-buying-signals.apify.actor/run',
+        'Authorization: Bearer YOUR_APIFY_TOKEN',
+        'Content-Type: application/json',
+        '',
+        JSON.stringify({ domain, mode: 'full', includeSecSignals: true, includeGleif: true, includeWebsiteProbe: true, idempotencyKey: domain + '-weekly' }),
+      ].join('\n');
+      document.getElementById('res-clay-snippet').textContent = lastClayPayload;
+
+      document.getElementById('scan-result').classList.remove('hidden');
+      statusEl.textContent = 'Scanned ' + domain + ' in ' + ms + 'ms';
+      btn.disabled = false;
+      btn.textContent = 'Scan Live (Free)';
+    }
+
+    function handleScanSubmit(e) {
+      e.preventDefault();
+      runLiveScan(document.getElementById('scan-domain').value);
+    }
+
+    function quickScan(d) {
+      document.getElementById('scan-domain').value = d;
+      runLiveScan(d);
+    }
+
+    function copyScannedClay() {
+      if (lastClayPayload) copyText(lastClayPayload, 'Copied Clay HTTP API payload!');
+    }
 
     function copyText(txt, msg) {
       navigator.clipboard?.writeText(txt).then(() => {
@@ -274,15 +605,16 @@
         <div class="flex items-start gap-3">
           <img src="./icons/${a.slug}.png" alt="${a.title}" class="w-11 h-11 rounded-xl border border-slate-700 object-cover" />
           <div class="min-w-0">
-            <a href="https://apify.com/nagne/${a.slug}" target="_blank" rel="noreferrer" class="font-bold text-sm hover:text-blue-400 transition">${a.title} ↗</a>
+            <a href="https://apify.com/nagne/${a.slug}" target="_blank" rel="noreferrer" class="font-bold text-sm hover:text-blue-400 transition">${a.title} &#x2197;</a>
             <div class="text-xs font-mono text-emerald-400">${a.price}</div>
           </div>
         </div>
         <p class="text-xs text-slate-400 leading-relaxed flex-1">${a.desc}</p>
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="copyText('https://nagne--${a.slug}.apify.actor/mcp', 'Copied /mcp URL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700">Copy /mcp</button>
-          <button onclick="copyText('https://nagne--${a.slug}.apify.actor/openapi.json', 'Copied OpenAPI 3.1 URL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700">OpenAPI 3.1</button>
-          <a href="https://github.com/Anbongu/nagne-mcp/tree/main/n8n" target="_blank" rel="noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700">n8n ↗</a>
+          <a href="https://console.apify.com/create-task-from-example/${a.taskId}" target="_blank" rel="noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white">1-Click Console &#x2197;</a>
+          <button onclick="copyText('https://nagne--${a.slug}.apify.actor/mcp', 'Copied /mcp URL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700">/mcp</button>
+          <button onclick="copyText('https://nagne--${a.slug}.apify.actor/openapi.json', 'Copied OpenAPI 3.1 URL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700">OpenAPI</button>
+          <a href="https://github.com/Anbongu/nagne-mcp/blob/main/n8n/README.md" target="_blank" rel="noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-800 hover:bg-slate-700 border border-slate-700">n8n &#x2197;</a>
         </div>
       </div>`).join('');
 

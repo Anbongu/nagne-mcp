@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clay Waterfall Enrichment Cost Calculator (Cut $54-$154/1k to $4.20-$6/1k)</title>
+  <meta name="description" content="Interactive Clay waterfall cost calculator: replace 4-5 native Clay/Claygent columns with 1 Pure-HTTP + DNS call and save 88.9% to 96.1% per 1,000 domains." />
+  <link rel="canonical" href="https://anbongu.github.io/nagne-mcp/clay-waterfall-enrichment-calculator/" />
+  <meta property="og:title" content="Clay Waterfall Enrichment Cost Calculator (Cut $54-$154/1k to $4.20-$6/1k)" />
+  <meta property="og:description" content="Interactive Clay waterfall cost calculator: replace 4-5 native Clay/Claygent columns with 1 Pure-HTTP + DNS call and save 88.9% to 96.1% per 1,000 domains." />
+  <meta property="og:url" content="https://anbongu.github.io/nagne-mcp/clay-waterfall-enrichment-calculator/" />
+  <meta property="og:type" content="article" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #090d16; color: #f1f5f9; }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .card { background: #111827; border: 1px solid #1f2937; }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Clay Waterfall Enrichment Cost Calculator (Cut $54-$154/1k to $4.20-$6/1k)","applicationCategory":"DeveloperApplication","operatingSystem":"Cross-platform (HTTP, MCP, OpenAPI 3.1, n8n, Clay)","url":"https://anbongu.github.io/nagne-mcp/clay-waterfall-enrichment-calculator/","offers":{"@type":"Offer","price":"0.00","priceCurrency":"USD","description":"Free 15-record Apify trial & $0.00 on empty/no-hit records; Pay-Per-Event from $2.00 to $6.00 per 1,000 valid records."}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does signalSummaryPipe return for Clay prompt columns?","acceptedAnswer":{"@type":"Answer","text":"signalSummaryPipe returns one pipe-delimited string combining score, tier, ATS job count, 7d velocity, email stack, top SaaS tools, ad platforms, Form D count, and LEI for direct prompt injection."}},{"@type":"Question","name":"Do dead domains consume Clay or Nagne credits?","acceptedAnswer":{"@type":"Answer","text":"Nagne bills $0.00 on invalid, dead, or no-hit domains and supports 24-hour idempotencyKey dedupe so table re-runs never double-bill."}},{"@type":"Question","name":"How fast does Clay 1-row enrichment respond?","acceptedAnswer":{"@type":"Answer","text":"Across 200 real tech domains, median latency was 1,479ms with 0ms cold start on Standby Server Actor mode."}}]}]}</script>
+</head>
+<body class="antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <nav class="flex flex-wrap items-center justify-between gap-3 text-xs">
+      <a href="../" class="font-bold text-emerald-400 hover:underline">&#x2190; Back to Nagne Live Domain Scanner</a>
+      <div class="flex flex-wrap gap-2">
+        <a href="../#scanner" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:border-emerald-400">Free Live Scanner</a>
+        <a href="https://github.com/Anbongu/nagne-mcp/tree/main/n8n" target="_blank" rel="noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 hover:border-emerald-400">n8n Templates</a>
+      </div>
+    </nav>
+
+    <header class="card rounded-3xl p-6 sm:p-10 space-y-5">
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">CLAY WATERFALL SAVINGS CALCULATOR</span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Clay Waterfall Cost Calculator: Replace 5 Enrichment Columns with 1 HTTP Call</h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Running separate Clay columns for tech stack, hiring intent, company logo, corporate registry, and funding costs $54/1k (native waterfall) to $154/1k (Claygent). Nagne collapses all five into one 1.48s Pure-HTTP call at $6.00/1k Free ($4.20/1k Gold) with $0.00 on no-hit rows.</p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="https://console.apify.com/create-task-from-example/bAaPJFVR7IHI8lQve" target="_blank" rel="noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">1-Click Run Clay ICP Scorer (Free 15-Record Eval) &#x2197;</a>
+        <a href="../#scanner" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition">Test Any Domain Free (No Signup)</a>
+        <a href="https://apify.com/nagne/b2b-buying-signals" target="_blank" rel="noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-semibold transition">Open Apify Store Page &#x2197;</a>
+      </div>
+    </header>
+
+    
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Interactive Monthly Spend Simulator</h2>
+        <div class="text-right">
+          <div class="text-xs text-slate-400">Companies / month</div>
+          <div id="sc-n" class="text-2xl font-extrabold font-mono text-blue-400">10,000</div>
+        </div>
+      </div>
+      <input id="sc-slider" type="range" min="1000" max="250000" step="1000" value="10000" class="w-full accent-emerald-500" oninput="calcUpdate()" />
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30"><div class="text-xs text-emerald-300">Nagne (Gold / Free)</div><div id="sc-nagne" class="text-lg font-bold font-mono text-emerald-400 mt-1">$42 - $60/mo</div></div>
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800"><div class="text-xs text-slate-400">Clay Native ($54/1k)</div><div id="sc-clay" class="text-lg font-bold font-mono mt-1">$540/mo</div></div>
+        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800"><div class="text-xs text-slate-400">Claygent ($154/1k)</div><div id="sc-cg" class="text-lg font-bold font-mono mt-1">$1,540/mo</div></div>
+        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30"><div class="text-xs text-amber-300">Annual Savings</div><div id="sc-ann" class="text-lg font-bold font-mono text-amber-400 mt-1">$5,760 - $17,976/yr</div></div>
+      </div>
+    </section>
+
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-extrabold">Cost per 1,000 Enriched Companies (Verified Dec 2026)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left">
+          <thead class="text-slate-400 border-b border-slate-800">
+            <tr><th class="py-2.5 pr-4">Enrichment Stack</th><th class="py-2.5 pr-4">Cost / 1,000 Companies</th><th class="py-2.5 pr-4">Savings vs Baseline</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80">
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Nagne Direct HTTP API / MCP (Gold -30%)</td><td class="py-3 pr-4 font-mono text-emerald-400">$4.20</td><td class="py-3 pr-4 text-slate-300">92.2% – 97.3% saved</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Nagne Direct HTTP API / MCP (Free Tier)</td><td class="py-3 pr-4 font-mono text-emerald-400">$6.00</td><td class="py-3 pr-4 text-slate-300">88.9% – 96.1% saved</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Nagne + Clay Run Apify Actor (est.)</td><td class="py-3 pr-4 font-mono text-emerald-400">~$10.00</td><td class="py-3 pr-4 text-slate-300">81.5% – 93.5% saved</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Clay Native Waterfall (multi-provider)</td><td class="py-3 pr-4 font-mono text-emerald-400">$54.00</td><td class="py-3 pr-4 text-slate-300">Baseline</td></tr>
+            <tr><td class="py-3 pr-4 font-semibold text-slate-100">Claygent LLM Web Research Agent</td><td class="py-3 pr-4 font-mono text-emerald-400">$154.00</td><td class="py-3 pr-4 text-slate-300">Baseline</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-lg font-extrabold">Clay HTTP API Enrichment Column (POST /run)</h2>
+        <button type="button" onclick="copySnippet()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Copy</button>
+      </div>
+      <pre id="sub-snippet" class="rounded-2xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-emerald-300 overflow-x-auto">Method: POST
+URL:    https://nagne--b2b-buying-signals.apify.actor/run
+Header: Authorization: Bearer YOUR_APIFY_TOKEN
+Header: Content-Type: application/json
+Body:   {&quot;domain&quot;:&quot;{{Domain}}&quot;,&quot;mode&quot;:&quot;full&quot;,&quot;idempotencyKey&quot;:&quot;{{Domain}}-weekly&quot;}</pre>
+    </section>
+
+    <section class="card rounded-3xl p-6 sm:p-8 space-y-4">
+      <h2 class="text-xl font-extrabold">FAQ</h2>
+      <div class="space-y-4">
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-100">What does signalSummaryPipe return for Clay prompt columns?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">signalSummaryPipe returns one pipe-delimited string combining score, tier, ATS job count, 7d velocity, email stack, top SaaS tools, ad platforms, Form D count, and LEI for direct prompt injection.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-100">Do dead domains consume Clay or Nagne credits?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Nagne bills $0.00 on invalid, dead, or no-hit domains and supports 24-hour idempotencyKey dedupe so table re-runs never double-bill.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-1.5">
+          <h3 class="text-sm font-bold text-slate-100">How fast does Clay 1-row enrichment respond?</h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Across 200 real tech domains, median latency was 1,479ms with 0ms cold start on Standby Server Actor mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <div class="text-xs font-bold uppercase tracking-wide text-slate-400">More API-Refugee &amp; Automation Guides</div>
+      <div class="flex flex-wrap gap-2"><a href="../clearbit-logo-alternative/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">CLEARBIT LOGO API REPLACEMENT</a><a href="../opencorporates-gleif-lei-alternative/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">OPENCORPORATES &amp; GLEIF LEI ALT</a><a href="../sec-form-d-crunchbase-alternative/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">CRUNCHBASE BASIC ALT · SEC FORM D</a><a href="../7-ats-jobs-api-greenhouse-ashby-workable/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">7-ATS JOBS API · 25,344 LIVE JOBS</a><a href="../n8n-b2b-enrichment-workflows/" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 text-xs font-medium text-slate-300 transition">5 MIT N8N WORKFLOW TEMPLATES</a></div>
+    </section>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold opacity-0 pointer-events-none transition-opacity">Copied!</div>
+  <script>
+    function copySnippet() {
+      const txt = document.getElementById('sub-snippet').textContent;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const t = document.getElementById('toast');
+        t.style.opacity = '1';
+        setTimeout(() => { t.style.opacity = '0'; }, 1500);
+      });
+    }
+    function calcUpdate() {
+      const n = Number(document.getElementById('sc-slider').value);
+      const k = n / 1000;
+      const nLo = Math.round(k * 4.2);
+      const nHi = Math.round(k * 6.0);
+      const clay = Math.round(k * 54);
+      const cg = Math.round(k * 154);
+      document.getElementById('sc-n').textContent = n.toLocaleString();
+      document.getElementById('sc-nagne').textContent = '$' + nLo.toLocaleString() + ' - $' + nHi.toLocaleString() + '/mo';
+      document.getElementById('sc-clay').textContent = '$' + clay.toLocaleString() + '/mo';
+      document.getElementById('sc-cg').textContent = '$' + cg.toLocaleString() + '/mo';
+      document.getElementById('sc-ann').textContent = '$' + Math.round((clay - nHi) * 12).toLocaleString() + ' - $' + Math.round((cg - nLo) * 12).toLocaleString() + '/yr';
+    }
+    calcUpdate();
+  </script>
+</body>
+</html>
