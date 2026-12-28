@@ -9,6 +9,13 @@
     "url": "https://github.com/Anbongu/nagne-mcp",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://anbongu.github.io/nagne-mcp/icons/b2b-buying-signals.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",

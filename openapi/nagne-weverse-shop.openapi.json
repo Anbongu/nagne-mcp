@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Nagne — Weverse Shop K-Pop Merch & FX API",
+    "title": "Weverse Shop K-Pop (Kpop) Merch, BTS & FX Arbitrage API",
     "version": "4.0.0",
-    "description": "Extracts live Weverse Shop K-Pop merch, albums, pre-order drops, SALE/SOLD_OUT stock status, and actionable USD vs KRW storefront FX arbitrage (usdVsKrwPremiumPct, cheaperStorefront, savingsUsd) across 160+ artists including BTS, SEVENTEEN, BLACKPINK, TXT, and ENHYPEN. Runs Pure HTTP in under 5 seconds median with multi-artist batching, dual-mode Standby HTTP support, and 24-hour idempotency dedupe. USE WHEN: monitoring K-Pop merch restocks, comparing KRW vs USD checkout prices, or feeding AI shopping and reseller agents. DO NOT USE WHEN: automating checkout purchases or accessing private fan memberships. All-in Pay-Per-Event pricing is $5.00/1,000 products ($0.005/record) or $0.01/artist directory (isPPEPlatformUsagePaidByUser: false); empty and invalid calls cost $0.00; MCP and x402 USDC ready.",
+    "description": "Extracts live Weverse Shop K-Pop (kpop) merch, BTS merch, albums, pre-order drops, SALE/SOLD_OUT stock status, and actionable USD vs KRW storefront FX arbitrage (usdVsKrwPremiumPct, cheaperStorefront, savingsUsd) across 160+ artists including BTS, SEVENTEEN, BLACKPINK, TXT, and ENHYPEN. Runs Pure HTTP in <5s median with multi-artist batching, Cloud MCP (/mcp), Standby HTTP, and 24h idempotency dedupe. USE WHEN: monitoring kpop/BTS merch restocks, comparing KRW vs USD checkout prices, or feeding AI shopping and reseller agents. DO NOT USE WHEN: automating checkout purchases or private fan memberships. All-in PPE: $5.00/1k products ($0.005/record) or $0.01/artist directory; empty/invalid = $0.00; x402 USDC ready.",
     "contact": {
       "name": "Nagne B2A",
       "url": "https://apify.com/nagne/nagne-weverse-shop"

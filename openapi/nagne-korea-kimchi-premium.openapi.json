@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Nagne — Pan-Asia Crypto Arbitrage & JVCEA Radar API",
+    "title": "Kimchi Premium & Pan-Asia Crypto Arbitrage API (JVCEA)",
     "version": "4.0.0",
-    "description": "Tracks live 4-country Asian crypto arbitrage across Korea (Upbit, Bithumb KRW), Taiwan (MAX, BitoPro TWD), Thailand (Bitkub THB), and Japan JVCEA Greenlist fast-track regulatory flags vs 4 global USD spot oracles (Coinbase, Kraken, OKX, KuCoin) with ticker-collision guards and bestAsianArbRoute. Runs Pure HTTP in under 4 seconds median with dual-mode Standby HTTP support and 24-hour idempotency dedupe. USE WHEN: monitoring Kimchi, Taiwan, or Thai crypto premiums, Upbit-Bithumb spreads, JVCEA greenlisted tokens, or exchange warning alerts. DO NOT USE WHEN: executing trades, accessing private exchange balances, or streaming sub-second orderbook ticks. All-in Pay-Per-Event pricing is $2.00/1,000 coins ($0.002/coin) or $0.01/market_summary (isPPEPlatformUsagePaidByUser: false); empty and invalid calls cost $0.00; MCP and x402 USDC ready.",
+    "description": "Tracks live Kimchi Premium and 4-country Pan-Asia crypto arbitrage across Korea (Upbit, Bithumb KRW), Taiwan (MAX, BitoPro TWD), Thailand (Bitkub THB), and Japan JVCEA Greenlist regulatory fast-track flags vs 4 global USD spot oracles (Coinbase, Kraken, OKX, KuCoin) with ticker-collision guards and bestAsianArbRoute. Runs Pure HTTP in <4s median with Cloud MCP (/mcp), Standby HTTP, and 24-hour idempotency dedupe. USE WHEN: monitoring Kimchi Premium, Upbit/Bithumb spreads, Bitkub, BitoPro, JVCEA greenlisted tokens, or exchange warning alerts. DO NOT USE WHEN: executing trades or accessing private exchange balances. All-in PPE: $2.00/1k coins ($0.002/coin) or $0.01/market_summary; empty/invalid = $0.00; MCP and x402 USDC ready.",
     "contact": {
       "name": "Nagne B2A",
       "url": "https://apify.com/nagne/nagne-korea-kimchi-premium"

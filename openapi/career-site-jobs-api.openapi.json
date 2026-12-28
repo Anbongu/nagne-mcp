@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Career Site & Multi-ATS Job Listings API",
+    "title": "ATS Jobs Search & Career Site API — Greenhouse, Ashby, Lever",
     "version": "4.0.0",
-    "description": "Aggregates live job listings from 7 official public ATS platforms (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, BreezyHR) with automatic career-board discovery from raw company domains into flat normalized JSON with USD-converted salaries, remote flags, posting age, techKeywords, and direct applyUrls. Runs Pure HTTP in under 4 seconds median with native Cloud MCP (/mcp), OpenAPI 3.1, and drop-in aliases (companies, domains, boardUrls, startUrls, keywords, query, location, maxItems, resultsLimit, postedWithinDays). USE WHEN: building recruiting pipelines, monitoring competitor hiring surges, or tracking AI/remote roles with USD pay. DO NOT USE WHEN: scraping login-gated LinkedIn pages. All-in PPE pricing: $3.50/1,000 valid job records ($0.0035/job); empty/invalid = $0.00; x402 USDC ready.",
+    "description": "Aggregates live ATS jobs and hiring signals from 7 official public job boards (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, BreezyHR) with automatic career site discovery from raw company domains into flat JSON with USD-converted salaries, remote flags, posting age, techKeywords, and applyUrls. Runs Pure HTTP in <4s median with Cloud MCP (/mcp), OpenAPI 3.1, and drop-in aliases (companies, domains, boardUrls, startUrls, keywords, query, location, maxItems, resultsLimit, postedWithinDays). USE WHEN: building recruiting pipelines, monitoring competitor hiring signals, or tracking AI/remote roles with USD pay. DO NOT USE WHEN: scraping login-gated LinkedIn pages. All-in PPE: $3.50/1k valid jobs ($0.0035/job); empty/invalid = $0.00; x402 USDC ready.",
     "contact": {
       "name": "Nagne B2A",
       "url": "https://apify.com/nagne/career-site-jobs-api"

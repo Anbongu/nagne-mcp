@@ -35,6 +35,10 @@ jobs:
       - name: Publish to Official MCP Registry via GitHub OIDC
         continue-on-error: true
         run: |
+          if ! curl -fsSL -o /dev/null "https://registry.npmjs.org/@nagne%2fkorea-mcp"; then
+            echo "@nagne/korea-mcp not yet on npm; publishing remote Streamable-HTTP MCP server entry only."
+            node -e "const fs=require('fs');const s=JSON.parse(fs.readFileSync('server.json','utf8'));delete s.packages;fs.writeFileSync('server.json',JSON.stringify(s,null,2)+'\n');"
+          fi
           curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish

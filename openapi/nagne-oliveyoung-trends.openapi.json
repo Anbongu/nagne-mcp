@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Nagne — Olive Young & Sasa HK K-Beauty Arbitrage API",
+    "title": "Olive Young & Sasa K-Beauty (Kbeauty) Arbitrage API",
     "version": "4.0.0",
-    "description": "Extracts live Olive Young Global K-Beauty best-seller rankings across 15 categories in English and USD with discounts, ratings, review counts, stock quantities, and cross-border price comparison against Hong Kong Sasa Global (sasa.com) including cheaperAsianStore and crossBorderSavingsUsd. Runs Pure HTTP in under 4 seconds median with dual-mode Standby HTTP support and 24-hour idempotency dedupe. USE WHEN: sourcing K-Beauty winners for TikTok Shop or Amazon, comparing Korea vs Hong Kong beauty margins, or tracking sasa_kbeauty_deals. DO NOT USE WHEN: scraping logged-in retail accounts or private customer reviews. All-in Pay-Per-Event pricing is $3.00/1,000 products ($0.003/SKU) or $0.005/list_categories (isPPEPlatformUsagePaidByUser: false); empty and invalid calls cost $0.00; MCP and x402 USDC ready.",
+    "description": "Extracts live OliveYoung (Olive Young Global) K-Beauty (kbeauty) Korean skincare best-seller rankings across 15 categories in English and USD with discounts, ratings, review counts, stock quantities, and cross-border price arbitrage against Hong Kong Sasa Global (sasa.com) including cheaperAsianStore and crossBorderSavingsUsd. Runs Pure HTTP in <4s median with Cloud MCP (/mcp), Standby HTTP, and 24h idempotency dedupe. USE WHEN: sourcing kbeauty/Korean skincare winners for TikTok Shop or Amazon, comparing Olive Young vs Sasa HK margins, or tracking sasa_kbeauty_deals. DO NOT USE WHEN: scraping logged-in retail accounts or private reviews. All-in PPE: $3.00/1k products ($0.003/SKU) or $0.005/list_categories; empty/invalid = $0.00; x402 USDC ready.",
     "contact": {
       "name": "Nagne B2A",
       "url": "https://apify.com/nagne/nagne-oliveyoung-trends"
