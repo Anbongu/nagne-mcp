@@ -1,0 +1,62 @@
+{
+  "name": "@nagne/korea-mcp",
+  "version": "3.0.0",
+  "mcpName": "io.github.Anbongu/nagne-mcp",
+  "type": "module",
+  "description": "Zero-dependency MCP (stdio + remote Streamable-HTTP docs) connecting Claude, Cursor, Windsurf, Smithery, and Glama to Nagne's 5 live public Global B2B & Pan-Asia APIs: 7-ATS Buying Signals, Multi-ATS Career Jobs, Pan-Asia Crypto Arbitrage & JVCEA, Olive Young + Sasa HK K-Beauty, and Weverse Shop K-Pop FX.",
+  "bin": {
+    "nagne-mcp": "./bin/nagne-korea-mcp.mjs",
+    "nagne-korea-mcp": "./bin/nagne-korea-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "server.json",
+    "smithery.yaml",
+    "glama.json"
+  ],
+  "scripts": {
+    "start": "node bin/nagne-korea-mcp.mjs",
+    "test": "node test/mcp.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anbongu/nagne-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "streamable-http",
+    "b2b",
+    "buying-signals",
+    "clearbit-alternative",
+    "opencorporates",
+    "sec-form-d",
+    "gleif",
+    "ats-jobs",
+    "greenhouse",
+    "ashby",
+    "lever",
+    "smartrecruiters",
+    "workable",
+    "recruitee",
+    "breezy",
+    "clay",
+    "apify",
+    "oliveyoung",
+    "sasa",
+    "kbeauty",
+    "kimchi-premium",
+    "jvcea",
+    "weverse",
+    "kpop",
+    "x402"
+  ],
+  "author": "Nagne (https://apify.com/nagne)",
+  "license": "MIT",
+  "homepage": "https://anbongu.github.io/nagne-mcp/",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

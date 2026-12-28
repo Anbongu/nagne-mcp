@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anbongu.github.io/nagne-mcp/sitemap.xml

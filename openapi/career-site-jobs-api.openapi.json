@@ -1,0 +1,876 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Career Site & Multi-ATS Job Listings API",
+    "version": "4.0.0",
+    "description": "Aggregates live job listings from 7 official public ATS platforms (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, BreezyHR) with automatic career-board discovery from raw company domains into flat normalized JSON with USD-converted salaries, remote flags, posting age, techKeywords, and direct applyUrls. Runs Pure HTTP in under 4 seconds median with native Cloud MCP (/mcp), OpenAPI 3.1, and drop-in aliases (companies, domains, boardUrls, startUrls, keywords, query, location, maxItems, resultsLimit, postedWithinDays). USE WHEN: building recruiting pipelines, monitoring competitor hiring surges, or tracking AI/remote roles with USD pay. DO NOT USE WHEN: scraping login-gated LinkedIn pages. All-in PPE pricing: $3.50/1,000 valid job records ($0.0035/job); empty/invalid = $0.00; x402 USDC ready.",
+    "contact": {
+      "name": "Nagne B2A",
+      "url": "https://apify.com/nagne/career-site-jobs-api"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://nagne--career-site-jobs-api.apify.actor",
+      "description": "Apify Server Actor Endpoint (Bearer Apify API token or x402 AGI token required)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "checkHealth",
+        "summary": "Liveness & readiness check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/run": {
+      "get": {
+        "operationId": "runActorGet",
+        "summary": "Query career-site-jobs-api via GET query parameters",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "Use full (default) for billed production feeds or preview for a free 3-job sample ($0.00 charged).",
+            "schema": {
+              "type": "string",
+              "description": "Use full (default) for billed production feeds or preview for a free 3-job sample ($0.00 charged).",
+              "enum": [
+                "full",
+                "preview"
+              ],
+              "default": "full"
+            }
+          },
+          {
+            "name": "companies",
+            "in": "query",
+            "required": false,
+            "description": "Company names, domains, or provider:slug entries across 7 ATS (e.g. [\"stripe\", \"ashby:linear\", \"lever:palantir\", \"smartrecruiters:Wise\", \"workable:skroutz\", \"recruitee:personio\", \"breezy:breezy\"]). Leave empty for curated tech boards. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domains",
+            "in": "query",
+            "required": false,
+            "description": "Raw company domains (e.g. [\"theblueground.com\", \"stripe.com\", \"linear.app\"]). Auto-discovers career boards from /, /careers, /jobs across all 7 ATS providers. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Optional single company domain for 1-row Clay lookup with automatic 7-ATS career board discovery.",
+            "schema": {
+              "type": "string",
+              "description": "Optional single company domain for 1-row Clay lookup with automatic 7-ATS career board discovery.",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "boardUrls",
+            "in": "query",
+            "required": false,
+            "description": "Direct Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, or BreezyHR board URLs (merged with companies, domains, and startUrls). (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startUrls",
+            "in": "query",
+            "required": false,
+            "description": "Standard Apify startUrls alias accepting URL strings or {url} objects for drop-in migration. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "atsProviders",
+            "in": "query",
+            "required": false,
+            "description": "Restrict scan to specific providers: greenhouse, ashby, lever, smartrecruiters, workable, recruitee, breezy. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring matched across title, department, description, and techKeywords (e.g. \"engineer\", \"account executive\").",
+            "schema": {
+              "type": "string",
+              "description": "Case-insensitive substring matched across title, department, description, and techKeywords (e.g. \"engineer\", \"account executive\").",
+              "maxLength": 120
+            }
+          },
+          {
+            "name": "keywords",
+            "in": "query",
+            "required": false,
+            "description": "Optional OR-matched keywords across job title, department, and description (e.g. [\"LLM\", \"Python\", \"Clay\"]). (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring matched against job location (e.g. \"San Francisco\", \"London\", \"Remote\").",
+            "schema": {
+              "type": "string",
+              "description": "Case-insensitive substring matched against job location (e.g. \"San Francisco\", \"London\", \"Remote\").",
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "department",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring matched against department name (e.g. \"Sales\", \"Engineering\").",
+            "schema": {
+              "type": "string",
+              "description": "Case-insensitive substring matched against department name (e.g. \"Sales\", \"Engineering\").",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "remoteOnly",
+            "in": "query",
+            "required": false,
+            "description": "Return only remote-friendly roles (isRemote === true).",
+            "schema": {
+              "type": "boolean",
+              "description": "Return only remote-friendly roles (isRemote === true).",
+              "default": false
+            }
+          },
+          {
+            "name": "postedWithinDays",
+            "in": "query",
+            "required": false,
+            "description": "Only return roles posted or updated within the last N days (0 disables age filter).",
+            "schema": {
+              "type": "integer",
+              "description": "Only return roles posted or updated within the last N days (0 disables age filter).",
+              "minimum": 0,
+              "maximum": 365,
+              "default": 0
+            }
+          },
+          {
+            "name": "minSalaryUsd",
+            "in": "query",
+            "required": false,
+            "description": "Keep only roles whose disclosed salary converted to USD meets this floor (0 disables filter).",
+            "schema": {
+              "type": "integer",
+              "description": "Keep only roles whose disclosed salary converted to USD meets this floor (0 disables filter).",
+              "minimum": 0,
+              "maximum": 2000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of normalized job listings to return (default 10 for <5s agent calls; up to 500).",
+            "schema": {
+              "type": "integer",
+              "description": "Maximum number of normalized job listings to return (default 10 for <5s agent calls; up to 500).",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 10
+            }
+          },
+          {
+            "name": "resultsLimit",
+            "in": "query",
+            "required": false,
+            "description": "Optional alias for maxItems for drop-in compatibility with existing job scraper workflows.",
+            "schema": {
+              "type": "integer",
+              "description": "Optional alias for maxItems for drop-in compatibility with existing job scraper workflows.",
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          {
+            "name": "idempotencyKey",
+            "in": "query",
+            "required": false,
+            "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+            "schema": {
+              "type": "string",
+              "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "description": "Throw InputValidationError if no valid ATS boards match instead of returning a $0.00 invalid_input status.",
+            "schema": {
+              "type": "boolean",
+              "description": "Throw InputValidationError if no valid ATS boards match instead of returning a $0.00 invalid_input status.",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "jobId": {
+                            "type": "string",
+                            "description": "Unique canonical job ID (provider:slug:id)."
+                          },
+                          "company": {
+                            "type": "string",
+                            "description": "Company display name."
+                          },
+                          "companyDomain": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Root domain if known."
+                          },
+                          "atsProvider": {
+                            "type": "string",
+                            "description": "Source ATS (greenhouse, ashby, lever, smartrecruiters, workable, recruitee, breezy)."
+                          },
+                          "atsSlug": {
+                            "type": "string",
+                            "description": "ATS board slug."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Job posting title."
+                          },
+                          "department": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Department or team name."
+                          },
+                          "location": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Posted office or remote location."
+                          },
+                          "isRemote": {
+                            "type": "boolean",
+                            "description": "True if job supports remote work."
+                          },
+                          "workplaceType": {
+                            "type": "string",
+                            "description": "REMOTE, HYBRID, ONSITE, or UNSPECIFIED."
+                          },
+                          "employmentType": {
+                            "type": "string",
+                            "description": "FULL_TIME, PART_TIME, CONTRACT, INTERN, or UNSPECIFIED."
+                          },
+                          "salaryMin": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Minimum disclosed native salary."
+                          },
+                          "salaryMax": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Maximum disclosed native salary."
+                          },
+                          "salaryCurrency": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "ISO currency code of native salary."
+                          },
+                          "salaryInterval": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "YEAR, MONTH, HOUR, or null."
+                          },
+                          "salaryMinUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Minimum salary converted to USD at live FX."
+                          },
+                          "salaryMaxUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Maximum salary converted to USD at live FX."
+                          },
+                          "postedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "ISO 8601 publish or update timestamp."
+                          },
+                          "ageDays": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "description": "Days since job was posted or updated."
+                          },
+                          "isNew7d": {
+                            "type": "boolean",
+                            "description": "True if posted or updated within the last 7 days."
+                          },
+                          "applyUrl": {
+                            "type": "string",
+                            "description": "Direct application URL."
+                          },
+                          "jobUrl": {
+                            "type": "string",
+                            "description": "Public job description URL."
+                          },
+                          "techKeywords": {
+                            "type": "array",
+                            "description": "Extracted technology and GTM tool keywords.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "descriptionSnippet": {
+                            "type": "string",
+                            "description": "Plain-text 240-character job description preview."
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "ISO 8601 UTC fetch timestamp."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "runActorPost",
+        "summary": "Execute career-site-jobs-api via JSON body (recommended for Clay HTTP API & Custom GPT Actions)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "description": "Use full (default) for billed production feeds or preview for a free 3-job sample ($0.00 charged).",
+                    "enum": [
+                      "full",
+                      "preview"
+                    ],
+                    "default": "full"
+                  },
+                  "companies": {
+                    "type": "array",
+                    "description": "Company names, domains, or provider:slug entries across 7 ATS (e.g. [\"stripe\", \"ashby:linear\", \"lever:palantir\", \"smartrecruiters:Wise\", \"workable:skroutz\", \"recruitee:personio\", \"breezy:breezy\"]). Leave empty for curated tech boards.",
+                    "maxItems": 40,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "domains": {
+                    "type": "array",
+                    "description": "Raw company domains (e.g. [\"theblueground.com\", \"stripe.com\", \"linear.app\"]). Auto-discovers career boards from /, /careers, /jobs across all 7 ATS providers.",
+                    "maxItems": 40,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Optional single company domain for 1-row Clay lookup with automatic 7-ATS career board discovery.",
+                    "maxLength": 200
+                  },
+                  "boardUrls": {
+                    "type": "array",
+                    "description": "Direct Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, or BreezyHR board URLs (merged with companies, domains, and startUrls).",
+                    "maxItems": 40,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "startUrls": {
+                    "type": "array",
+                    "description": "Standard Apify startUrls alias accepting URL strings or {url} objects for drop-in migration.",
+                    "maxItems": 40,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "atsProviders": {
+                    "type": "array",
+                    "description": "Restrict scan to specific providers: greenhouse, ashby, lever, smartrecruiters, workable, recruitee, breezy.",
+                    "maxItems": 7,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "query": {
+                    "type": "string",
+                    "description": "Case-insensitive substring matched across title, department, description, and techKeywords (e.g. \"engineer\", \"account executive\").",
+                    "maxLength": 120
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "description": "Optional OR-matched keywords across job title, department, and description (e.g. [\"LLM\", \"Python\", \"Clay\"]).",
+                    "maxItems": 15,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "location": {
+                    "type": "string",
+                    "description": "Case-insensitive substring matched against job location (e.g. \"San Francisco\", \"London\", \"Remote\").",
+                    "maxLength": 100
+                  },
+                  "department": {
+                    "type": "string",
+                    "description": "Case-insensitive substring matched against department name (e.g. \"Sales\", \"Engineering\").",
+                    "maxLength": 80
+                  },
+                  "remoteOnly": {
+                    "type": "boolean",
+                    "description": "Return only remote-friendly roles (isRemote === true).",
+                    "default": false
+                  },
+                  "postedWithinDays": {
+                    "type": "integer",
+                    "description": "Only return roles posted or updated within the last N days (0 disables age filter).",
+                    "minimum": 0,
+                    "maximum": 365,
+                    "default": 0
+                  },
+                  "minSalaryUsd": {
+                    "type": "integer",
+                    "description": "Keep only roles whose disclosed salary converted to USD meets this floor (0 disables filter).",
+                    "minimum": 0,
+                    "maximum": 2000000,
+                    "default": 0
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "description": "Maximum number of normalized job listings to return (default 10 for <5s agent calls; up to 500).",
+                    "minimum": 1,
+                    "maximum": 500,
+                    "default": 10
+                  },
+                  "resultsLimit": {
+                    "type": "integer",
+                    "description": "Optional alias for maxItems for drop-in compatibility with existing job scraper workflows.",
+                    "minimum": 1,
+                    "maximum": 500
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+                    "maxLength": 128
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "description": "Throw InputValidationError if no valid ATS boards match instead of returning a $0.00 invalid_input status.",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "jobId": {
+                            "type": "string",
+                            "description": "Unique canonical job ID (provider:slug:id)."
+                          },
+                          "company": {
+                            "type": "string",
+                            "description": "Company display name."
+                          },
+                          "companyDomain": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Root domain if known."
+                          },
+                          "atsProvider": {
+                            "type": "string",
+                            "description": "Source ATS (greenhouse, ashby, lever, smartrecruiters, workable, recruitee, breezy)."
+                          },
+                          "atsSlug": {
+                            "type": "string",
+                            "description": "ATS board slug."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Job posting title."
+                          },
+                          "department": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Department or team name."
+                          },
+                          "location": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Posted office or remote location."
+                          },
+                          "isRemote": {
+                            "type": "boolean",
+                            "description": "True if job supports remote work."
+                          },
+                          "workplaceType": {
+                            "type": "string",
+                            "description": "REMOTE, HYBRID, ONSITE, or UNSPECIFIED."
+                          },
+                          "employmentType": {
+                            "type": "string",
+                            "description": "FULL_TIME, PART_TIME, CONTRACT, INTERN, or UNSPECIFIED."
+                          },
+                          "salaryMin": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Minimum disclosed native salary."
+                          },
+                          "salaryMax": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Maximum disclosed native salary."
+                          },
+                          "salaryCurrency": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "ISO currency code of native salary."
+                          },
+                          "salaryInterval": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "YEAR, MONTH, HOUR, or null."
+                          },
+                          "salaryMinUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Minimum salary converted to USD at live FX."
+                          },
+                          "salaryMaxUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Maximum salary converted to USD at live FX."
+                          },
+                          "postedAt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "ISO 8601 publish or update timestamp."
+                          },
+                          "ageDays": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "description": "Days since job was posted or updated."
+                          },
+                          "isNew7d": {
+                            "type": "boolean",
+                            "description": "True if posted or updated within the last 7 days."
+                          },
+                          "applyUrl": {
+                            "type": "string",
+                            "description": "Direct application URL."
+                          },
+                          "jobUrl": {
+                            "type": "string",
+                            "description": "Public job description URL."
+                          },
+                          "techKeywords": {
+                            "type": "array",
+                            "description": "Extracted technology and GTM tool keywords.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "descriptionSnippet": {
+                            "type": "string",
+                            "description": "Plain-text 240-character job description preview."
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "ISO 8601 UTC fetch timestamp."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcpStreamableHttp",
+        "summary": "Native Streamable-HTTP MCP JSON-RPC 2.0 endpoint for career-site-jobs-api",
+        "description": "Supports initialize, ping, tools/list, and tools/call with structuredContent and outputSchema.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Retrieve this OpenAPI schema document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON document"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Apify API token or x402 prepaid token minted via https://agi.apify.com"
+      }
+    }
+  }
+}

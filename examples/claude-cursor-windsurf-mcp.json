@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "nagne-b2b-buying-signals": {
+      "type": "http",
+      "url": "https://nagne--b2b-buying-signals.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "nagne-career-site-jobs": {
+      "type": "http",
+      "url": "https://nagne--career-site-jobs-api.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "nagne-pan-asia-crypto": {
+      "type": "http",
+      "url": "https://nagne--nagne-korea-kimchi-premium.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "nagne-oliveyoung-sasa": {
+      "type": "http",
+      "url": "https://nagne--nagne-oliveyoung-trends.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "nagne-weverse-shop": {
+      "type": "http",
+      "url": "https://nagne--nagne-weverse-shop.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer <YOUR_APIFY_TOKEN>"
+      }
+    },
+    "nagne-stdio-preview-fallback": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:Anbongu/nagne-mcp"
+      ],
+      "env": {
+        "APIFY_TOKEN": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Nagne MCP & Server Actor Suite (v3.0.0)
+
+> Pure-HTTP, zero-LLM-hallucination B2B Buying Signals (7-ATS, DNS SaaS, SEC Form D, GLEIF LEI, Clearbit-replacement logoUrl) and Pan-Asia Arbitrage APIs with native Streamable-HTTP MCP (/mcp), OpenAPI 3.1, and x402 USDC autonomous agent settlement.
+
+## Key Links
+- GitHub Repository: https://github.com/Anbongu/nagne-mcp
+- Live Showcase & 200-Company Explorer: https://anbongu.github.io/nagne-mcp/
+- Full AI Reference: https://anbongu.github.io/nagne-mcp/llms-full.txt
+- 200-Company Benchmark JSON: https://anbongu.github.io/nagne-mcp/benchmark-200.json
+- Apify Store Profile: https://apify.com/nagne
+- Official MCP Registry ID: io.github.Anbongu/nagne-mcp
+- Glama Directory Listing: https://glama.ai/mcp/servers/Anbongu/nagne-mcp
+- MCP Inspector: https://glama.ai/mcp/inspector
+
+## 5 Live Public Server Actors (All-In Pay-Per-Event, $0.00 on Empty/No-Hit)
+- [B2B Buying Signals, Tech Stack, Clearbit Logo & LEI API](https://apify.com/nagne/b2b-buying-signals): `https://nagne--b2b-buying-signals.apify.actor/mcp` | OpenAPI 3.1: `/openapi.json` | `$6.00/1k` hit companies (`$4.20/1k` Gold, `$0.00` no-hit).
+- [ATS Jobs Search & Career Site Job Board API (7-ATS)](https://apify.com/nagne/career-site-jobs-api): `https://nagne--career-site-jobs-api.apify.actor/mcp` | OpenAPI 3.1: `/openapi.json` | `$3.50/1k` valid jobs (`$2.45/1k` Gold, `$0.00` empty).
+- [Kimchi Premium & Pan-Asia Crypto Arbitrage API (JVCEA)](https://apify.com/nagne/nagne-korea-kimchi-premium): `https://nagne--nagne-korea-kimchi-premium.apify.actor/mcp` | OpenAPI 3.1: `/openapi.json` | `$2.00/1k` coins (`$1.40/1k` Gold).
+- [Olive Young & Sasa K-Beauty (Kbeauty) Arbitrage API](https://apify.com/nagne/nagne-oliveyoung-trends): `https://nagne--nagne-oliveyoung-trends.apify.actor/mcp` | OpenAPI 3.1: `/openapi.json` | `$3.00/1k` SKUs (`$2.10/1k` Gold).
+- [Weverse Shop K-Pop (Kpop) Merch, Stock & FX API](https://apify.com/nagne/nagne-weverse-shop): `https://nagne--nagne-weverse-shop.apify.actor/mcp` | OpenAPI 3.1: `/openapi.json` | `$5.00/1k` items (`$3.50/1k` Gold).
+
+## Quick Install
+- Zero-config local stdio (free live preview when APIFY_TOKEN omitted): `npx -y github:Anbongu/nagne-mcp`
+- Apify MCP Hub (all 5 tools): `https://mcp.apify.com/?actors=nagne/b2b-buying-signals,nagne/career-site-jobs-api,nagne/nagne-korea-kimchi-premium,nagne/nagne-oliveyoung-trends,nagne/nagne-weverse-shop`
+- x402 Base USDC prepaid tokens: https://agi.apify.com

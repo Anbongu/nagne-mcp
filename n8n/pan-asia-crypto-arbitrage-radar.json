@@ -1,0 +1,165 @@
+{
+  "name": "Nagne — Pan-Asia Crypto Arbitrage & JVCEA Radar (KR/TW/TH/JP)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Nagne Pan-Asia Crypto Arbitrage Radar\nTracks Upbit/Bithumb (KRW), MAX/BitoPro (TWD), Bitkub (THB), and Japan JVCEA Greenlist vs Coinbase/Kraken/OKX/KuCoin USD spot.\nSet `APIFY_TOKEN` in n8n environment variables.",
+        "height": 140,
+        "width": 440
+      },
+      "id": "note-cr-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "id": "trig-cr-1",
+      "name": "30m Spread Monitor",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nagne~nagne-korea-kimchi-premium/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"full\",\n  \"action\": \"arbitrage_scan\",\n  \"sortBy\": \"asian_spread_desc\",\n  \"onlyPanAsiaMultiListed\": true,\n  \"maxItems\": 15\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "http-cr-1",
+      "name": "Scan Pan-Asia Spreads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.maxAsianSpreadPct }}",
+              "operation": "largerEqual",
+              "value2": 2
+            }
+          ]
+        }
+      },
+      "id": "if-cr-1",
+      "name": "Spread >= 2.0%",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        740,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "arbAlert",
+              "value": "={{ $json.symbol }}: {{ $json.maxAsianSpreadPct }}% ({{ $json.bestAsianArbRoute }}) | KR {{ $json.kimchiPremiumPct }}% | TW {{ $json.twdPremiumPct }}% | TH {{ $json.thbPremiumPct }}% | JVCEA={{ $json.isJvceaGreenlisted }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-cr-1",
+      "name": "Format Arb Signal",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "30m Spread Monitor": {
+      "main": [
+        [
+          {
+            "node": "Scan Pan-Asia Spreads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scan Pan-Asia Spreads": {
+      "main": [
+        [
+          {
+            "node": "Spread >= 2.0%",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spread >= 2.0%": {
+      "main": [
+        [
+          {
+            "node": "Format Arb Signal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nagne"
+    },
+    {
+      "name": "crypto"
+    },
+    {
+      "name": "arbitrage"
+    }
+  ]
+}

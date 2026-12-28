@@ -1,0 +1,69 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Anbongu/nagne-mcp",
+  "title": "Nagne B2B & Pan-Asia Market Alpha MCP",
+  "description": "Pure-HTTP MCP for 7-ATS B2B buying signals, jobs, Pan-Asia crypto arbitrage, K-Beauty & K-Pop.",
+  "version": "3.0.0",
+  "websiteUrl": "https://anbongu.github.io/nagne-mcp/",
+  "repository": {
+    "url": "https://github.com/Anbongu/nagne-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@nagne/korea-mcp",
+      "version": "3.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Optional Apify API token for full cloud runs. Omit for free live preview mode (max 3 items).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nagne/b2b-buying-signals,nagne/career-site-jobs-api,nagne/nagne-korea-kimchi-premium,nagne/nagne-oliveyoung-trends,nagne/nagne-weverse-shop",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <YOUR_APIFY_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://nagne--b2b-buying-signals.apify.actor/mcp",
+      "headers": [{ "name": "Authorization", "description": "Bearer <YOUR_APIFY_TOKEN>", "isRequired": true, "isSecret": true }]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://nagne--career-site-jobs-api.apify.actor/mcp",
+      "headers": [{ "name": "Authorization", "description": "Bearer <YOUR_APIFY_TOKEN>", "isRequired": true, "isSecret": true }]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://nagne--nagne-korea-kimchi-premium.apify.actor/mcp",
+      "headers": [{ "name": "Authorization", "description": "Bearer <YOUR_APIFY_TOKEN>", "isRequired": true, "isSecret": true }]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://nagne--nagne-oliveyoung-trends.apify.actor/mcp",
+      "headers": [{ "name": "Authorization", "description": "Bearer <YOUR_APIFY_TOKEN>", "isRequired": true, "isSecret": true }]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://nagne--nagne-weverse-shop.apify.actor/mcp",
+      "headers": [{ "name": "Authorization", "description": "Bearer <YOUR_APIFY_TOKEN>", "isRequired": true, "isSecret": true }]
+    }
+  ]
+}

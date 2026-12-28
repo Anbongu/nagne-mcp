@@ -1,0 +1,981 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "B2B Company Buying Signals — Hiring, Tech Stack & Funding API",
+    "version": "4.0.0",
+    "description": "Enriches B2B company domains into flat JSON buying-intent signals combining DNS TXT/MX verified SaaS stacks, live 7-ATS hiring velocity (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee, BreezyHR) with /careers auto-discovery, SEC EDGAR Form D funding, GLEIF LEI registry status (OpenCorporates alt), Clearbit-replacement logoUrl + LinkedIn/GitHub/X links, and a 0-100 buyingSignalScore. Runs Pure HTTP + DNS in <4s median per batch with native Cloud MCP (/mcp) and OpenAPI 3.1. USE WHEN: enriching Clay tables, prioritizing outbound SDR lists, scoring ICP accounts, or replacing Clearbit/OpenCorporates/Crunchbase basics. DO NOT USE WHEN: scraping personal LinkedIn profiles or private emails. All-in Pay-Per-Event pricing is $6.00/1,000 hit companies ($0.006/hit); empty/no-hit/error = $0.00; x402 USDC ready.",
+    "contact": {
+      "name": "Nagne B2A",
+      "url": "https://apify.com/nagne/b2b-buying-signals"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://nagne--b2b-buying-signals.apify.actor",
+      "description": "Apify Server Actor Endpoint (Bearer Apify API token or x402 AGI token required)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "checkHealth",
+        "summary": "Liveness & readiness check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/run": {
+      "get": {
+        "operationId": "runActorGet",
+        "summary": "Query b2b-buying-signals via GET query parameters",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "Use full (default) for billed production enrichment or preview for a free 3-company sample ($0.00 charged).",
+            "schema": {
+              "type": "string",
+              "description": "Use full (default) for billed production enrichment or preview for a free 3-company sample ($0.00 charged).",
+              "enum": [
+                "full",
+                "preview"
+              ],
+              "default": "full"
+            }
+          },
+          {
+            "name": "domains",
+            "in": "query",
+            "required": false,
+            "description": "List of company domains or URLs to enrich (e.g. [\"stripe.com\", \"linear.app\", \"ramp.com\"]). Leave empty to run the 5-company showcase. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Optional single domain for Clay row-by-row HTTP API or Actor integration (e.g. \"figma.com\"). Merged with domains if both are passed.",
+            "schema": {
+              "type": "string",
+              "description": "Optional single domain for Clay row-by-row HTTP API or Actor integration (e.g. \"figma.com\"). Merged with domains if both are passed.",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "minSignalScore",
+            "in": "query",
+            "required": false,
+            "description": "Filter output to companies scoring at or above this 0-100 deterministic buyingSignalScore.",
+            "schema": {
+              "type": "integer",
+              "description": "Filter output to companies scoring at or above this 0-100 deterministic buyingSignalScore.",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 0
+            }
+          },
+          {
+            "name": "includeSecSignals",
+            "in": "query",
+            "required": false,
+            "description": "Match US public tickers/CIKs and recent SEC Form D private funding filings (Crunchbase Basic alternative).",
+            "schema": {
+              "type": "boolean",
+              "description": "Match US public tickers/CIKs and recent SEC Form D private funding filings (Crunchbase Basic alternative).",
+              "default": true
+            }
+          },
+          {
+            "name": "includeGleif",
+            "in": "query",
+            "required": false,
+            "description": "Query the public GLEIF LEI registry for legal name, jurisdiction, registration number, creation date, HQ, and active status (OpenCorporates alternative).",
+            "schema": {
+              "type": "boolean",
+              "description": "Query the public GLEIF LEI registry for legal name, jurisdiction, registration number, creation date, HQ, and active status (OpenCorporates alternative).",
+              "default": true
+            }
+          },
+          {
+            "name": "includeWebsiteProbe",
+            "in": "query",
+            "required": false,
+            "description": "Fetch homepage (plus /careers & /jobs fallback) via Pure HTTP to extract logoUrl (Clearbit replacement), LinkedIn/GitHub/X links, ad pixels, and ATS boards.",
+            "schema": {
+              "type": "boolean",
+              "description": "Fetch homepage (plus /careers & /jobs fallback) via Pure HTTP to extract logoUrl (Clearbit replacement), LinkedIn/GitHub/X links, ad pixels, and ATS boards.",
+              "default": true
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of company domains to scan and return (default 10 for fast <5s agent calls; up to 250).",
+            "schema": {
+              "type": "integer",
+              "description": "Maximum number of company domains to scan and return (default 10 for fast <5s agent calls; up to 250).",
+              "minimum": 1,
+              "maximum": 250,
+              "default": 10
+            }
+          },
+          {
+            "name": "idempotencyKey",
+            "in": "query",
+            "required": false,
+            "description": "Optional client request ID to prevent duplicate PPE charges within a 24-hour window on retries.",
+            "schema": {
+              "type": "string",
+              "description": "Optional client request ID to prevent duplicate PPE charges within a 24-hour window on retries.",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "description": "Throw InputValidationError on invalid domains instead of returning a $0.00 invalid_input status summary.",
+            "schema": {
+              "type": "boolean",
+              "description": "Throw InputValidationError on invalid domains instead of returning a $0.00 invalid_input status summary.",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "description": "Normalized company root domain."
+                          },
+                          "companyName": {
+                            "type": "string",
+                            "description": "Resolved brand or company name."
+                          },
+                          "buyingSignalScore": {
+                            "type": "integer",
+                            "description": "Deterministic 0-100 B2B buying intent score."
+                          },
+                          "buyingIntentTier": {
+                            "type": "string",
+                            "description": "Intent tier: SURGING, ACTIVE, WARM, QUIET, or NO_HIT."
+                          },
+                          "isHit": {
+                            "type": "boolean",
+                            "description": "True if at least one live buying signal was found (only hits are billed)."
+                          },
+                          "signalSummaryPipe": {
+                            "type": "string",
+                            "description": "Pipe-delimited flat summary ready for Clay or CRM cells."
+                          },
+                          "emailProvider": {
+                            "type": "string",
+                            "description": "MX-verified corporate email provider."
+                          },
+                          "hasDmarc": {
+                            "type": "boolean",
+                            "description": "True if valid _dmarc v=DMARC1 record is configured."
+                          },
+                          "verifiedTechStack": {
+                            "type": "array",
+                            "description": "Cryptographically verified enterprise SaaS and security tools from DNS TXT/MX.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "verifiedPaidAdPlatforms": {
+                            "type": "array",
+                            "description": "DNS-verified paid ad platforms (Meta_Business, TikTok_Ads, Bing_Ads).",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "detectedWebPixels": {
+                            "type": "array",
+                            "description": "Advertising and analytics pixels detected on the homepage.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "atsProvider": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Detected public ATS provider (greenhouse, ashby, lever, smartrecruiters, workable, recruitee, breezy)."
+                          },
+                          "atsBoardSlug": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Public ATS board slug."
+                          },
+                          "openJobsCount": {
+                            "type": "integer",
+                            "description": "Total live open job postings."
+                          },
+                          "newJobs7dCount": {
+                            "type": "integer",
+                            "description": "Jobs posted or updated in the last 7 days."
+                          },
+                          "engineeringJobsCount": {
+                            "type": "integer",
+                            "description": "Open engineering, infra, data, or security roles."
+                          },
+                          "salesGtmJobsCount": {
+                            "type": "integer",
+                            "description": "Open sales, AE, SDR, GTM, or marketing roles."
+                          },
+                          "aiJobsCount": {
+                            "type": "integer",
+                            "description": "Open AI, ML, LLM, or research roles."
+                          },
+                          "remoteJobsCount": {
+                            "type": "integer",
+                            "description": "Open remote-friendly roles."
+                          },
+                          "hiringTechKeywords": {
+                            "type": "array",
+                            "description": "Top technology keywords extracted from active job titles and departments.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "sampleJobTitles": {
+                            "type": "array",
+                            "description": "Up to 3 representative live job titles.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "careersUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct public careers board URL."
+                          },
+                          "isPublicCompany": {
+                            "type": "boolean",
+                            "description": "True if matched to a US SEC EDGAR public issuer."
+                          },
+                          "secTicker": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "US stock exchange ticker symbol if public."
+                          },
+                          "secCik": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "10-digit SEC CIK identifier."
+                          },
+                          "formDFilingCount": {
+                            "type": "integer",
+                            "description": "Matched SEC EDGAR Form D private funding filings."
+                          },
+                          "latestFormDDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Most recent Form D filing date (YYYY-MM-DD)."
+                          },
+                          "hasRecentFormD365d": {
+                            "type": "boolean",
+                            "description": "True if a Form D filing occurred within the last 365 days."
+                          },
+                          "secFilingUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct SEC EDGAR browse URL."
+                          },
+                          "secFormDIssuerName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Primary Form D issuer display name from SEC EDGAR."
+                          },
+                          "secHeadquartersState": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Business or incorporation state from SEC EDGAR Form D."
+                          },
+                          "gleifLei": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "20-character GLEIF Legal Entity Identifier."
+                          },
+                          "legalEntityName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Registered legal entity name from GLEIF."
+                          },
+                          "legalJurisdiction": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Legal jurisdiction code from GLEIF."
+                          },
+                          "legalEntityStatus": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Entity status from GLEIF (e.g. ACTIVE)."
+                          },
+                          "registrationNumber": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official registry number from GLEIF (OpenCorporates alternative)."
+                          },
+                          "incorporationDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Entity creation date YYYY-MM-DD from GLEIF."
+                          },
+                          "headquartersLocation": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Registered headquarters city, region, and country from GLEIF."
+                          },
+                          "logoUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "High-res company logo/icon URL extracted from homepage JSON-LD/icon/og:image (Clearbit replacement)."
+                          },
+                          "siteTitle": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Homepage HTML title tag."
+                          },
+                          "linkedinUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Company LinkedIn page URL extracted from official website."
+                          },
+                          "githubUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Company GitHub organization URL extracted from official website."
+                          },
+                          "xUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Company X/Twitter profile URL extracted from official website."
+                          },
+                          "probeLatencyMs": {
+                            "type": "integer",
+                            "description": "Live enrichment latency in milliseconds for this domain."
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "ISO 8601 UTC timestamp."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "runActorPost",
+        "summary": "Execute b2b-buying-signals via JSON body (recommended for Clay HTTP API & Custom GPT Actions)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "description": "Use full (default) for billed production enrichment or preview for a free 3-company sample ($0.00 charged).",
+                    "enum": [
+                      "full",
+                      "preview"
+                    ],
+                    "default": "full"
+                  },
+                  "domains": {
+                    "type": "array",
+                    "description": "List of company domains or URLs to enrich (e.g. [\"stripe.com\", \"linear.app\", \"ramp.com\"]). Leave empty to run the 5-company showcase.",
+                    "maxItems": 250,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "domain": {
+                    "type": "string",
+                    "description": "Optional single domain for Clay row-by-row HTTP API or Actor integration (e.g. \"figma.com\"). Merged with domains if both are passed.",
+                    "maxLength": 200
+                  },
+                  "minSignalScore": {
+                    "type": "integer",
+                    "description": "Filter output to companies scoring at or above this 0-100 deterministic buyingSignalScore.",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "default": 0
+                  },
+                  "includeSecSignals": {
+                    "type": "boolean",
+                    "description": "Match US public tickers/CIKs and recent SEC Form D private funding filings (Crunchbase Basic alternative).",
+                    "default": true
+                  },
+                  "includeGleif": {
+                    "type": "boolean",
+                    "description": "Query the public GLEIF LEI registry for legal name, jurisdiction, registration number, creation date, HQ, and active status (OpenCorporates alternative).",
+                    "default": true
+                  },
+                  "includeWebsiteProbe": {
+                    "type": "boolean",
+                    "description": "Fetch homepage (plus /careers & /jobs fallback) via Pure HTTP to extract logoUrl (Clearbit replacement), LinkedIn/GitHub/X links, ad pixels, and ATS boards.",
+                    "default": true
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "description": "Maximum number of company domains to scan and return (default 10 for fast <5s agent calls; up to 250).",
+                    "minimum": 1,
+                    "maximum": 250,
+                    "default": 10
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "description": "Optional client request ID to prevent duplicate PPE charges within a 24-hour window on retries.",
+                    "maxLength": 128
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "description": "Throw InputValidationError on invalid domains instead of returning a $0.00 invalid_input status summary.",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "description": "Normalized company root domain."
+                          },
+                          "companyName": {
+                            "type": "string",
+                            "description": "Resolved brand or company name."
+                          },
+                          "buyingSignalScore": {
+                            "type": "integer",
+                            "description": "Deterministic 0-100 B2B buying intent score."
+                          },
+                          "buyingIntentTier": {
+                            "type": "string",
+                            "description": "Intent tier: SURGING, ACTIVE, WARM, QUIET, or NO_HIT."
+                          },
+                          "isHit": {
+                            "type": "boolean",
+                            "description": "True if at least one live buying signal was found (only hits are billed)."
+                          },
+                          "signalSummaryPipe": {
+                            "type": "string",
+                            "description": "Pipe-delimited flat summary ready for Clay or CRM cells."
+                          },
+                          "emailProvider": {
+                            "type": "string",
+                            "description": "MX-verified corporate email provider."
+                          },
+                          "hasDmarc": {
+                            "type": "boolean",
+                            "description": "True if valid _dmarc v=DMARC1 record is configured."
+                          },
+                          "verifiedTechStack": {
+                            "type": "array",
+                            "description": "Cryptographically verified enterprise SaaS and security tools from DNS TXT/MX.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "verifiedPaidAdPlatforms": {
+                            "type": "array",
+                            "description": "DNS-verified paid ad platforms (Meta_Business, TikTok_Ads, Bing_Ads).",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "detectedWebPixels": {
+                            "type": "array",
+                            "description": "Advertising and analytics pixels detected on the homepage.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "atsProvider": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Detected public ATS provider (greenhouse, ashby, lever, smartrecruiters, workable, recruitee, breezy)."
+                          },
+                          "atsBoardSlug": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Public ATS board slug."
+                          },
+                          "openJobsCount": {
+                            "type": "integer",
+                            "description": "Total live open job postings."
+                          },
+                          "newJobs7dCount": {
+                            "type": "integer",
+                            "description": "Jobs posted or updated in the last 7 days."
+                          },
+                          "engineeringJobsCount": {
+                            "type": "integer",
+                            "description": "Open engineering, infra, data, or security roles."
+                          },
+                          "salesGtmJobsCount": {
+                            "type": "integer",
+                            "description": "Open sales, AE, SDR, GTM, or marketing roles."
+                          },
+                          "aiJobsCount": {
+                            "type": "integer",
+                            "description": "Open AI, ML, LLM, or research roles."
+                          },
+                          "remoteJobsCount": {
+                            "type": "integer",
+                            "description": "Open remote-friendly roles."
+                          },
+                          "hiringTechKeywords": {
+                            "type": "array",
+                            "description": "Top technology keywords extracted from active job titles and departments.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "sampleJobTitles": {
+                            "type": "array",
+                            "description": "Up to 3 representative live job titles.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "careersUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct public careers board URL."
+                          },
+                          "isPublicCompany": {
+                            "type": "boolean",
+                            "description": "True if matched to a US SEC EDGAR public issuer."
+                          },
+                          "secTicker": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "US stock exchange ticker symbol if public."
+                          },
+                          "secCik": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "10-digit SEC CIK identifier."
+                          },
+                          "formDFilingCount": {
+                            "type": "integer",
+                            "description": "Matched SEC EDGAR Form D private funding filings."
+                          },
+                          "latestFormDDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Most recent Form D filing date (YYYY-MM-DD)."
+                          },
+                          "hasRecentFormD365d": {
+                            "type": "boolean",
+                            "description": "True if a Form D filing occurred within the last 365 days."
+                          },
+                          "secFilingUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct SEC EDGAR browse URL."
+                          },
+                          "secFormDIssuerName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Primary Form D issuer display name from SEC EDGAR."
+                          },
+                          "secHeadquartersState": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Business or incorporation state from SEC EDGAR Form D."
+                          },
+                          "gleifLei": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "20-character GLEIF Legal Entity Identifier."
+                          },
+                          "legalEntityName": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Registered legal entity name from GLEIF."
+                          },
+                          "legalJurisdiction": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Legal jurisdiction code from GLEIF."
+                          },
+                          "legalEntityStatus": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Entity status from GLEIF (e.g. ACTIVE)."
+                          },
+                          "registrationNumber": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official registry number from GLEIF (OpenCorporates alternative)."
+                          },
+                          "incorporationDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Entity creation date YYYY-MM-DD from GLEIF."
+                          },
+                          "headquartersLocation": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Registered headquarters city, region, and country from GLEIF."
+                          },
+                          "logoUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "High-res company logo/icon URL extracted from homepage JSON-LD/icon/og:image (Clearbit replacement)."
+                          },
+                          "siteTitle": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Homepage HTML title tag."
+                          },
+                          "linkedinUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Company LinkedIn page URL extracted from official website."
+                          },
+                          "githubUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Company GitHub organization URL extracted from official website."
+                          },
+                          "xUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Company X/Twitter profile URL extracted from official website."
+                          },
+                          "probeLatencyMs": {
+                            "type": "integer",
+                            "description": "Live enrichment latency in milliseconds for this domain."
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "ISO 8601 UTC timestamp."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcpStreamableHttp",
+        "summary": "Native Streamable-HTTP MCP JSON-RPC 2.0 endpoint for b2b-buying-signals",
+        "description": "Supports initialize, ping, tools/list, and tools/call with structuredContent and outputSchema.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Retrieve this OpenAPI schema document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON document"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Apify API token or x402 prepaid token minted via https://agi.apify.com"
+      }
+    }
+  }
+}

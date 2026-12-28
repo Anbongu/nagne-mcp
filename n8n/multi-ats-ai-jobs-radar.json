@@ -1,0 +1,140 @@
+{
+  "name": "Nagne — Multi-ATS AI & GTM Jobs Radar (Greenhouse/Ashby/Lever/SR)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Nagne Multi-ATS Jobs Radar\n1. Set `APIFY_TOKEN` in n8n environment variables.\n2. Edit `companies`, `keywords`, and `postedWithinDays`.\n3. Route output rows to Google Sheets, Airtable, Clay Webhook, or Slack.",
+        "height": 140,
+        "width": 440
+      },
+      "id": "note-jobs-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "id": "trig-jobs-1",
+      "name": "12h Hiring Poll",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nagne~career-site-jobs-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"full\",\n  \"companies\": [\"stripe\", \"anthropic\", \"ashby:linear\", \"ashby:claylabs\", \"lever:palantir\", \"smartrecruiters:Wise\"],\n  \"keywords\": [\"AI\", \"LLM\", \"Account Executive\", \"Clay\"],\n  \"postedWithinDays\": 14,\n  \"maxItems\": 30\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "http-jobs-1",
+      "name": "Fetch Multi-ATS Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "jobSummary",
+              "value": "={{ $json.company }} [{{ $json.atsProvider }}] — {{ $json.title }} ({{ $json.location || 'Unspecified' }})"
+            },
+            {
+              "name": "usdSalaryRange",
+              "value": "={{ $json.salaryMinUsd ? '$' + $json.salaryMinUsd + ' - $' + ($json.salaryMaxUsd || $json.salaryMinUsd) : 'Undisclosed' }}"
+            },
+            {
+              "name": "applyUrl",
+              "value": "={{ $json.applyUrl }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-jobs-1",
+      "name": "Normalize Job Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        760,
+        340
+      ]
+    }
+  ],
+  "connections": {
+    "12h Hiring Poll": {
+      "main": [
+        [
+          {
+            "node": "Fetch Multi-ATS Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Multi-ATS Jobs": {
+      "main": [
+        [
+          {
+            "node": "Normalize Job Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nagne"
+    },
+    {
+      "name": "recruiting"
+    },
+    {
+      "name": "ats"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "name": "Nagne — B2B Buying Signals → High-Intent Slack Alert (Clay / n8n)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Nagne B2B Buying Signals Radar\n1. Set environment variable `APIFY_TOKEN` in n8n (Settings > Variables or Header Auth credential).\n2. Replace `domains` with your target ICP list.\n3. Connect Slack / HubSpot / Clay webhook on the final branch.",
+        "height": 140,
+        "width": 440
+      },
+      "id": "note-1",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        220,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "trig-1",
+      "name": "Daily ICP Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nagne~b2b-buying-signals/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"full\",\n  \"domains\": [\"stripe.com\", \"linear.app\", \"ramp.com\", \"clay.com\", \"anthropic.com\"],\n  \"minSignalScore\": 45,\n  \"maxItems\": 25\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "http-1",
+      "name": "Enrich via Nagne B2B Signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.buyingSignalScore }}",
+              "operation": "largerEqual",
+              "value2": 70
+            }
+          ]
+        }
+      },
+      "id": "if-1",
+      "name": "SURGING Accounts (Score >= 70)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        740,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "alertHeadline",
+              "value": "={{ $json.companyName }} ({{ $json.domain }}) — Score {{ $json.buyingSignalScore }} [{{ $json.buyingIntentTier }}]"
+            },
+            {
+              "name": "claySummary",
+              "value": "={{ $json.signalSummaryPipe }}"
+            },
+            {
+              "name": "careersUrl",
+              "value": "={{ $json.careersUrl }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-1",
+      "name": "Format Outbound Brief",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Daily ICP Trigger": {
+      "main": [
+        [
+          {
+            "node": "Enrich via Nagne B2B Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich via Nagne B2B Signals": {
+      "main": [
+        [
+          {
+            "node": "SURGING Accounts (Score >= 70)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SURGING Accounts (Score >= 70)": {
+      "main": [
+        [
+          {
+            "node": "Format Outbound Brief",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nagne"
+    },
+    {
+      "name": "b2b"
+    },
+    {
+      "name": "clay"
+    }
+  ]
+}

@@ -1,0 +1,1241 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nagne — Pan-Asia Crypto Arbitrage & JVCEA Radar API",
+    "version": "4.0.0",
+    "description": "Tracks live 4-country Asian crypto arbitrage across Korea (Upbit, Bithumb KRW), Taiwan (MAX, BitoPro TWD), Thailand (Bitkub THB), and Japan JVCEA Greenlist fast-track regulatory flags vs 4 global USD spot oracles (Coinbase, Kraken, OKX, KuCoin) with ticker-collision guards and bestAsianArbRoute. Runs Pure HTTP in under 4 seconds median with dual-mode Standby HTTP support and 24-hour idempotency dedupe. USE WHEN: monitoring Kimchi, Taiwan, or Thai crypto premiums, Upbit-Bithumb spreads, JVCEA greenlisted tokens, or exchange warning alerts. DO NOT USE WHEN: executing trades, accessing private exchange balances, or streaming sub-second orderbook ticks. All-in Pay-Per-Event pricing is $2.00/1,000 coins ($0.002/coin) or $0.01/market_summary (isPPEPlatformUsagePaidByUser: false); empty and invalid calls cost $0.00; MCP and x402 USDC ready.",
+    "contact": {
+      "name": "Nagne B2A",
+      "url": "https://apify.com/nagne/nagne-korea-kimchi-premium"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://nagne--nagne-korea-kimchi-premium.apify.actor",
+      "description": "Apify Server Actor Endpoint (Bearer Apify API token or x402 AGI token required)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "checkHealth",
+        "summary": "Liveness & readiness check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/run": {
+      "get": {
+        "operationId": "runActorGet",
+        "summary": "Query nagne-korea-kimchi-premium via GET query parameters",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "full (default) returns billed coin spreads or market_summary; preview returns up to 3 verified records free of charge ($0.00).",
+            "schema": {
+              "type": "string",
+              "description": "full (default) returns billed coin spreads or market_summary; preview returns up to 3 verified records free of charge ($0.00).",
+              "enum": [
+                "full",
+                "preview"
+              ],
+              "default": "full"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "description": "arbitrage_scan returns per-coin Pan-Asia spreads (KRW/TWD/THB + JVCEA); market_summary returns a single macro snapshot.",
+            "schema": {
+              "type": "string",
+              "description": "arbitrage_scan returns per-coin Pan-Asia spreads (KRW/TWD/THB + JVCEA); market_summary returns a single macro snapshot.",
+              "enum": [
+                "arbitrage_scan",
+                "market_summary"
+              ],
+              "default": "arbitrage_scan"
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of coins to return in arbitrage_scan (1-310; default 10 for <4s agent calls). Preview mode caps at 3 free.",
+            "schema": {
+              "type": "integer",
+              "description": "Maximum number of coins to return in arbitrage_scan (1-310; default 10 for <4s agent calls). Preview mode caps at 3 free.",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 310
+            }
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "required": false,
+            "description": "Optional list of ticker symbols (e.g. ['BTC', 'ETH', 'XRP', 'SOL']). Accepts KRW-BTC or BTC/KRW format. Leave empty to scan the full market. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "description": "Ranking order for returned coins across Korea, Taiwan, Thailand, and global spot.",
+            "schema": {
+              "type": "string",
+              "description": "Ranking order for returned coins across Korea, Taiwan, Thailand, and global spot.",
+              "enum": [
+                "volume_desc",
+                "kimchi_premium_desc",
+                "kimchi_premium_asc",
+                "domestic_spread_desc",
+                "twd_premium_desc",
+                "thb_premium_desc",
+                "asian_spread_desc",
+                "change_24h_desc"
+              ],
+              "default": "volume_desc"
+            }
+          },
+          {
+            "name": "minKimchiPremiumPct",
+            "in": "query",
+            "required": false,
+            "description": "Include only coins with kimchiPremiumPct >= threshold (can be negative). Leave unset to disable.",
+            "schema": {
+              "type": "number",
+              "description": "Include only coins with kimchiPremiumPct >= threshold (can be negative). Leave unset to disable.",
+              "minimum": -100,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "maxKimchiPremiumPct",
+            "in": "query",
+            "required": false,
+            "description": "Include only coins with kimchiPremiumPct <= threshold (e.g. 0 for reverse-kimchi discounts). Leave unset to disable.",
+            "schema": {
+              "type": "number",
+              "description": "Include only coins with kimchiPremiumPct <= threshold (e.g. 0 for reverse-kimchi discounts). Leave unset to disable.",
+              "minimum": -100,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "minDomesticSpreadPct",
+            "in": "query",
+            "required": false,
+            "description": "Include only dual-listed Korean coins with |Upbit - Bithumb| spread % >= threshold (0 disables filter).",
+            "schema": {
+              "type": "number",
+              "description": "Include only dual-listed Korean coins with |Upbit - Bithumb| spread % >= threshold (0 disables filter).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "minVolumeUsd24h",
+            "in": "query",
+            "required": false,
+            "description": "Filter out illiquid tokens below this combined Korean 24h USD trading volume (0 disables filter).",
+            "schema": {
+              "type": "number",
+              "description": "Filter out illiquid tokens below this combined Korean 24h USD trading volume (0 disables filter).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100000000000
+            }
+          },
+          {
+            "name": "onlyDualDomestic",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only coins listed on both Upbit and Bithumb KRW markets.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, returns only coins listed on both Upbit and Bithumb KRW markets.",
+              "default": false
+            }
+          },
+          {
+            "name": "onlyGlobalMatched",
+            "in": "query",
+            "required": false,
+            "description": "When true (default), excludes KRW-only tokens and ticker-collision mismatches where global USD oracle price is unavailable.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), excludes KRW-only tokens and ticker-collision mismatches where global USD oracle price is unavailable.",
+              "default": true
+            }
+          },
+          {
+            "name": "onlyWithAlerts",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only coins carrying Upbit investment warning or caution flags.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, returns only coins carrying Upbit investment warning or caution flags.",
+              "default": false
+            }
+          },
+          {
+            "name": "onlyJvceaGreenlisted",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only assets approved on Japan's JVCEA fast-track Greenlist.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, returns only assets approved on Japan's JVCEA fast-track Greenlist.",
+              "default": false
+            }
+          },
+          {
+            "name": "onlyPanAsiaMultiListed",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only assets with live quotes in Korea plus Taiwan (MAX/BitoPro) or Thailand (Bitkub).",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, returns only assets with live quotes in Korea plus Taiwan (MAX/BitoPro) or Thailand (Bitkub).",
+              "default": false
+            }
+          },
+          {
+            "name": "idempotencyKey",
+            "in": "query",
+            "required": false,
+            "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+            "schema": {
+              "type": "string",
+              "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "description": "When false (default), unknown symbols return status='invalid_input' with $0.00 charged. When true, throws InputValidationError.",
+            "schema": {
+              "type": "boolean",
+              "description": "When false (default), unknown symbols return status='invalid_input' with $0.00 charged. When true, throws InputValidationError.",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "recordType": {
+                            "type": "string",
+                            "description": "coin_spread or market_summary.",
+                            "example": "coin_spread"
+                          },
+                          "krwVolumeRank": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "1-based Korean combined 24h KRW trading volume rank.",
+                            "example": 1
+                          },
+                          "symbol": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Base asset ticker symbol.",
+                            "example": "BTC"
+                          },
+                          "nameEn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "English asset name from Upbit.",
+                            "example": "Bitcoin"
+                          },
+                          "nameKr": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Korean asset name from Upbit.",
+                            "example": "비트코인"
+                          },
+                          "upbitPriceKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Upbit KRW spot trade price.",
+                            "example": 65707000
+                          },
+                          "bithumbPriceKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Bithumb KRW closing price.",
+                            "example": 65747000
+                          },
+                          "referenceKrwPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Reference KRW price used for Kimchi Premium calculation (Upbit preferred).",
+                            "example": 65707000
+                          },
+                          "referenceExchange": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Exchange supplying referenceKrwPrice (UPBIT or BITHUMB).",
+                            "example": "UPBIT"
+                          },
+                          "krwPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "referenceKrwPrice divided by live spot USD/KRW FX.",
+                            "example": 48852.79
+                          },
+                          "globalPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Global USD/USDT spot price from Coinbase, Kraken, OKX, or KuCoin.",
+                            "example": 48799.96
+                          },
+                          "globalSource": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Oracle provider used (coinbase, kraken, okx, kucoin, or krw_only_or_collision).",
+                            "example": "coinbase"
+                          },
+                          "fxSource": {
+                            "type": "string",
+                            "description": "FX provider provenance.",
+                            "example": "naver_fx_live"
+                          },
+                          "kimchiPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "((krwPriceInUsd - globalPriceUsd) / globalPriceUsd) * 100.",
+                            "example": 0.11
+                          },
+                          "impliedUsdKrwRate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "referenceKrwPrice / globalPriceUsd effective crypto FX rate.",
+                            "example": 1346.46
+                          },
+                          "domesticSpreadPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Percentage difference between higher and lower Korean exchange price.",
+                            "example": 0.06
+                          },
+                          "cheaperDomesticExchange": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "UPBIT, BITHUMB, EQUAL, or SINGLE_EXCHANGE.",
+                            "example": "UPBIT"
+                          },
+                          "taiwanPriceTwd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Taiwan TWD spot price from MAX or BitoPro.",
+                            "example": 2950000
+                          },
+                          "taiwanPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Taiwan TWD spot price converted to USD at live FX.",
+                            "example": 89307.23
+                          },
+                          "taiwanExchange": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Taiwan exchange source (MAX or BITOPRO).",
+                            "example": "MAX"
+                          },
+                          "twdPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "((taiwanPriceInUsd - globalPriceUsd) / globalPriceUsd) * 100.",
+                            "example": 0.14
+                          },
+                          "thailandPriceThb": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Thailand THB spot price from Bitkub.",
+                            "example": 3025000
+                          },
+                          "thailandPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Thailand THB spot price converted to USD at live FX.",
+                            "example": 89236.02
+                          },
+                          "thbPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "((thailandPriceInUsd - globalPriceUsd) / globalPriceUsd) * 100.",
+                            "example": 0.08
+                          },
+                          "fxUsdKrw": {
+                            "type": "number",
+                            "description": "Spot USD/KRW FX rate used for parity math.",
+                            "example": 1345
+                          },
+                          "fxUsdTwd": {
+                            "type": "number",
+                            "description": "Spot USD/TWD FX rate used for Taiwan parity math.",
+                            "example": 33.03
+                          },
+                          "fxUsdThb": {
+                            "type": "number",
+                            "description": "Spot USD/THB FX rate used for Thailand parity math.",
+                            "example": 33.9
+                          },
+                          "isJvceaGreenlisted": {
+                            "type": "boolean",
+                            "description": "True if approved on Japan JVCEA Greenlist fast-track.",
+                            "example": true
+                          },
+                          "jvceaLicensedExchanges": {
+                            "type": "integer",
+                            "description": "Number of licensed Japanese exchanges carrying the asset per JVCEA Greenlist.",
+                            "example": 30
+                          },
+                          "maxAsianSpreadPct": {
+                            "type": "number",
+                            "description": "Widest spread percentage across Korea, Taiwan, Thailand, and Global USD.",
+                            "example": 0.42
+                          },
+                          "bestAsianArbRoute": {
+                            "type": "string",
+                            "description": "Cheapest-to-richest regional arbitrage route (e.g. GLOBAL->KR).",
+                            "example": "GLOBAL->KR"
+                          },
+                          "arbitrageSignal": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Actionable classification (KIMCHI_PREMIUM_HIGH, KIMCHI_PREMIUM_MODERATE, PARITY, REVERSE_KIMCHI_DISCOUNT, DOMESTIC_SPREAD_ALERT, KRW_ONLY).",
+                            "example": "PARITY"
+                          },
+                          "upbitVolume24hKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Upbit 24h traded value in KRW.",
+                            "example": 150000000000
+                          },
+                          "bithumbVolume24hKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Bithumb 24h traded value in KRW.",
+                            "example": 85000000000
+                          },
+                          "totalKrwVolume24h": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Combined Korean 24h traded value in KRW.",
+                            "example": 235000000000
+                          },
+                          "totalVolume24hUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Combined Korean 24h traded value converted to USD.",
+                            "example": 174721189.59
+                          },
+                          "change24hPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "24-hour signed price change percentage.",
+                            "example": -1.24
+                          },
+                          "hasMarketAlert": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if investment warning or any caution flag is active.",
+                            "example": false
+                          },
+                          "isInvestmentWarning": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "Upbit investment warning status.",
+                            "example": false
+                          },
+                          "cautionFlags": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "description": "Active Upbit caution flag keys.",
+                            "example": []
+                          },
+                          "upbitUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Upbit market page link.",
+                            "example": "https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC"
+                          },
+                          "bithumbUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Bithumb market page link.",
+                            "example": "https://www.bithumb.com/react/trade/order/BTC-KRW"
+                          },
+                          "summary": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "description": "Macro Kimchi Premium snapshot object (action=market_summary).",
+                            "example": {}
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "UTC ISO 8601 timestamp when fetched.",
+                            "example": "2026-12-24T18:30:00.000Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "runActorPost",
+        "summary": "Execute nagne-korea-kimchi-premium via JSON body (recommended for Clay HTTP API & Custom GPT Actions)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "description": "full (default) returns billed coin spreads or market_summary; preview returns up to 3 verified records free of charge ($0.00).",
+                    "enum": [
+                      "full",
+                      "preview"
+                    ],
+                    "default": "full"
+                  },
+                  "action": {
+                    "type": "string",
+                    "description": "arbitrage_scan returns per-coin Pan-Asia spreads (KRW/TWD/THB + JVCEA); market_summary returns a single macro snapshot.",
+                    "enum": [
+                      "arbitrage_scan",
+                      "market_summary"
+                    ],
+                    "default": "arbitrage_scan"
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "description": "Maximum number of coins to return in arbitrage_scan (1-310; default 10 for <4s agent calls). Preview mode caps at 3 free.",
+                    "default": 10,
+                    "minimum": 1,
+                    "maximum": 310
+                  },
+                  "symbols": {
+                    "type": "array",
+                    "description": "Optional list of ticker symbols (e.g. ['BTC', 'ETH', 'XRP', 'SOL']). Accepts KRW-BTC or BTC/KRW format. Leave empty to scan the full market.",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "sortBy": {
+                    "type": "string",
+                    "description": "Ranking order for returned coins across Korea, Taiwan, Thailand, and global spot.",
+                    "enum": [
+                      "volume_desc",
+                      "kimchi_premium_desc",
+                      "kimchi_premium_asc",
+                      "domestic_spread_desc",
+                      "twd_premium_desc",
+                      "thb_premium_desc",
+                      "asian_spread_desc",
+                      "change_24h_desc"
+                    ],
+                    "default": "volume_desc"
+                  },
+                  "minKimchiPremiumPct": {
+                    "type": "number",
+                    "description": "Include only coins with kimchiPremiumPct >= threshold (can be negative). Leave unset to disable.",
+                    "minimum": -100,
+                    "maximum": 200
+                  },
+                  "maxKimchiPremiumPct": {
+                    "type": "number",
+                    "description": "Include only coins with kimchiPremiumPct <= threshold (e.g. 0 for reverse-kimchi discounts). Leave unset to disable.",
+                    "minimum": -100,
+                    "maximum": 200
+                  },
+                  "minDomesticSpreadPct": {
+                    "type": "number",
+                    "description": "Include only dual-listed Korean coins with |Upbit - Bithumb| spread % >= threshold (0 disables filter).",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "minVolumeUsd24h": {
+                    "type": "number",
+                    "description": "Filter out illiquid tokens below this combined Korean 24h USD trading volume (0 disables filter).",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 100000000000
+                  },
+                  "onlyDualDomestic": {
+                    "type": "boolean",
+                    "description": "When true, returns only coins listed on both Upbit and Bithumb KRW markets.",
+                    "default": false
+                  },
+                  "onlyGlobalMatched": {
+                    "type": "boolean",
+                    "description": "When true (default), excludes KRW-only tokens and ticker-collision mismatches where global USD oracle price is unavailable.",
+                    "default": true
+                  },
+                  "onlyWithAlerts": {
+                    "type": "boolean",
+                    "description": "When true, returns only coins carrying Upbit investment warning or caution flags.",
+                    "default": false
+                  },
+                  "onlyJvceaGreenlisted": {
+                    "type": "boolean",
+                    "description": "When true, returns only assets approved on Japan's JVCEA fast-track Greenlist.",
+                    "default": false
+                  },
+                  "onlyPanAsiaMultiListed": {
+                    "type": "boolean",
+                    "description": "When true, returns only assets with live quotes in Korea plus Taiwan (MAX/BitoPro) or Thailand (Bitkub).",
+                    "default": false
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+                    "maxLength": 128
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "description": "When false (default), unknown symbols return status='invalid_input' with $0.00 charged. When true, throws InputValidationError.",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "recordType": {
+                            "type": "string",
+                            "description": "coin_spread or market_summary.",
+                            "example": "coin_spread"
+                          },
+                          "krwVolumeRank": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "1-based Korean combined 24h KRW trading volume rank.",
+                            "example": 1
+                          },
+                          "symbol": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Base asset ticker symbol.",
+                            "example": "BTC"
+                          },
+                          "nameEn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "English asset name from Upbit.",
+                            "example": "Bitcoin"
+                          },
+                          "nameKr": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Korean asset name from Upbit.",
+                            "example": "비트코인"
+                          },
+                          "upbitPriceKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Upbit KRW spot trade price.",
+                            "example": 65707000
+                          },
+                          "bithumbPriceKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Bithumb KRW closing price.",
+                            "example": 65747000
+                          },
+                          "referenceKrwPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Reference KRW price used for Kimchi Premium calculation (Upbit preferred).",
+                            "example": 65707000
+                          },
+                          "referenceExchange": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Exchange supplying referenceKrwPrice (UPBIT or BITHUMB).",
+                            "example": "UPBIT"
+                          },
+                          "krwPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "referenceKrwPrice divided by live spot USD/KRW FX.",
+                            "example": 48852.79
+                          },
+                          "globalPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Global USD/USDT spot price from Coinbase, Kraken, OKX, or KuCoin.",
+                            "example": 48799.96
+                          },
+                          "globalSource": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Oracle provider used (coinbase, kraken, okx, kucoin, or krw_only_or_collision).",
+                            "example": "coinbase"
+                          },
+                          "fxSource": {
+                            "type": "string",
+                            "description": "FX provider provenance.",
+                            "example": "naver_fx_live"
+                          },
+                          "kimchiPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "((krwPriceInUsd - globalPriceUsd) / globalPriceUsd) * 100.",
+                            "example": 0.11
+                          },
+                          "impliedUsdKrwRate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "referenceKrwPrice / globalPriceUsd effective crypto FX rate.",
+                            "example": 1346.46
+                          },
+                          "domesticSpreadPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Percentage difference between higher and lower Korean exchange price.",
+                            "example": 0.06
+                          },
+                          "cheaperDomesticExchange": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "UPBIT, BITHUMB, EQUAL, or SINGLE_EXCHANGE.",
+                            "example": "UPBIT"
+                          },
+                          "taiwanPriceTwd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Taiwan TWD spot price from MAX or BitoPro.",
+                            "example": 2950000
+                          },
+                          "taiwanPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Taiwan TWD spot price converted to USD at live FX.",
+                            "example": 89307.23
+                          },
+                          "taiwanExchange": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Taiwan exchange source (MAX or BITOPRO).",
+                            "example": "MAX"
+                          },
+                          "twdPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "((taiwanPriceInUsd - globalPriceUsd) / globalPriceUsd) * 100.",
+                            "example": 0.14
+                          },
+                          "thailandPriceThb": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Latest Thailand THB spot price from Bitkub.",
+                            "example": 3025000
+                          },
+                          "thailandPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Thailand THB spot price converted to USD at live FX.",
+                            "example": 89236.02
+                          },
+                          "thbPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "((thailandPriceInUsd - globalPriceUsd) / globalPriceUsd) * 100.",
+                            "example": 0.08
+                          },
+                          "fxUsdKrw": {
+                            "type": "number",
+                            "description": "Spot USD/KRW FX rate used for parity math.",
+                            "example": 1345
+                          },
+                          "fxUsdTwd": {
+                            "type": "number",
+                            "description": "Spot USD/TWD FX rate used for Taiwan parity math.",
+                            "example": 33.03
+                          },
+                          "fxUsdThb": {
+                            "type": "number",
+                            "description": "Spot USD/THB FX rate used for Thailand parity math.",
+                            "example": 33.9
+                          },
+                          "isJvceaGreenlisted": {
+                            "type": "boolean",
+                            "description": "True if approved on Japan JVCEA Greenlist fast-track.",
+                            "example": true
+                          },
+                          "jvceaLicensedExchanges": {
+                            "type": "integer",
+                            "description": "Number of licensed Japanese exchanges carrying the asset per JVCEA Greenlist.",
+                            "example": 30
+                          },
+                          "maxAsianSpreadPct": {
+                            "type": "number",
+                            "description": "Widest spread percentage across Korea, Taiwan, Thailand, and Global USD.",
+                            "example": 0.42
+                          },
+                          "bestAsianArbRoute": {
+                            "type": "string",
+                            "description": "Cheapest-to-richest regional arbitrage route (e.g. GLOBAL->KR).",
+                            "example": "GLOBAL->KR"
+                          },
+                          "arbitrageSignal": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Actionable classification (KIMCHI_PREMIUM_HIGH, KIMCHI_PREMIUM_MODERATE, PARITY, REVERSE_KIMCHI_DISCOUNT, DOMESTIC_SPREAD_ALERT, KRW_ONLY).",
+                            "example": "PARITY"
+                          },
+                          "upbitVolume24hKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Upbit 24h traded value in KRW.",
+                            "example": 150000000000
+                          },
+                          "bithumbVolume24hKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Bithumb 24h traded value in KRW.",
+                            "example": 85000000000
+                          },
+                          "totalKrwVolume24h": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Combined Korean 24h traded value in KRW.",
+                            "example": 235000000000
+                          },
+                          "totalVolume24hUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Combined Korean 24h traded value converted to USD.",
+                            "example": 174721189.59
+                          },
+                          "change24hPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "24-hour signed price change percentage.",
+                            "example": -1.24
+                          },
+                          "hasMarketAlert": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if investment warning or any caution flag is active.",
+                            "example": false
+                          },
+                          "isInvestmentWarning": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "Upbit investment warning status.",
+                            "example": false
+                          },
+                          "cautionFlags": {
+                            "type": [
+                              "array",
+                              "null"
+                            ],
+                            "description": "Active Upbit caution flag keys.",
+                            "example": []
+                          },
+                          "upbitUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Upbit market page link.",
+                            "example": "https://upbit.com/exchange?code=CRIX.UPBIT.KRW-BTC"
+                          },
+                          "bithumbUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Bithumb market page link.",
+                            "example": "https://www.bithumb.com/react/trade/order/BTC-KRW"
+                          },
+                          "summary": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "description": "Macro Kimchi Premium snapshot object (action=market_summary).",
+                            "example": {}
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "UTC ISO 8601 timestamp when fetched.",
+                            "example": "2026-12-24T18:30:00.000Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcpStreamableHttp",
+        "summary": "Native Streamable-HTTP MCP JSON-RPC 2.0 endpoint for nagne-korea-kimchi-premium",
+        "description": "Supports initialize, ping, tools/list, and tools/call with structuredContent and outputSchema.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Retrieve this OpenAPI schema document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON document"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Apify API token or x402 prepaid token minted via https://agi.apify.com"
+      }
+    }
+  }
+}

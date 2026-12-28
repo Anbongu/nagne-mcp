@@ -1,0 +1,173 @@
+{
+  "name": "Nagne — Weverse Shop FX Arbitrage & Pre-Order Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Nagne Verified Workflow: Nagne — Weverse Shop FX Arbitrage & Pre-Order Alert\n1. Set `APIFY_TOKEN` in n8n (Settings > Variables or Header Auth credential).\n2. Customize filters in the HTTP Request node.\n3. Connect Slack, Discord, Email, Clay, or HubSpot downstream.",
+        "height": 140,
+        "width": 440
+      },
+      "id": "note-weversefxres",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "trigger-schedule",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "http-weverse",
+      "name": "Fetch Weverse Shop (Nagne)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nagne~nagne-weverse-shop/run-sync-get-dataset-items",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"full\",\n  \"action\": \"products\",\n  \"artists\": [\"BTS\", \"SEVENTEEN\", \"TXT\", \"ENHYPEN\"],\n  \"currency\": \"USD\",\n  \"category\": \"NEW\",\n  \"inStockOnly\": true,\n  \"includeKrwComparison\": true,\n  \"maxItems\": 20\n}",
+        "options": {
+          "timeout": 120000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "filter-arb",
+      "name": "Filter KRW Cheaper >= 3%",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        700,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-cheaper",
+              "leftValue": "={{ $json.cheaperStorefront }}",
+              "rightValue": "KRW",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-spread",
+              "leftValue": "={{ $json.usdVsKrwPremiumPct }}",
+              "rightValue": 3,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "format-alert",
+      "name": "Format Alert Message",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        940,
+        260
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "msg",
+              "name": "alertText",
+              "type": "string",
+              "value": "={{ '[Nagne Weverse Arbitrage] ' + $json.artistName + ' | ' + $json.name + ' | USD $' + $json.usdPrice + ' vs KRW ₩' + $json.krwPrice + ' (~$' + $json.krwPriceInUsd + ') | Buy KRW & Save $' + $json.savingsUsd + ' (+' + $json.usdVsKrwPremiumPct + '%) | ' + $json.productUrl }}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch Weverse Shop (Nagne)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Weverse Shop (Nagne)": {
+      "main": [
+        [
+          {
+            "node": "Filter KRW Cheaper >= 3%",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter KRW Cheaper >= 3%": {
+      "main": [
+        [
+          {
+            "node": "Format Alert Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

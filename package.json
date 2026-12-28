@@ -1,0 +1,61 @@
+{
+  "name": "@nagne/korea-mcp",
+  "version": "3.0.0",
+  "mcpName": "io.github.Anbongu/nagne-mcp",
+  "type": "module",
+  "description": "Zero-dependency MCP (stdio + remote Streamable-HTTP docs) connecting Claude, Cursor, Windsurf, Smithery, and Glama to Nagne 5 live Global B2B & Pan-Asia APIs.",
+  "bin": {
+    "nagne-mcp": "./mcp-server/bin/nagne-korea-mcp.mjs",
+    "nagne-korea-mcp": "./mcp-server/bin/nagne-korea-mcp.mjs"
+  },
+  "files": [
+    "mcp-server/",
+    "openapi/",
+    "n8n/",
+    "examples/",
+    "server.json",
+    "smithery.yaml",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node mcp-server/bin/nagne-korea-mcp.mjs",
+    "test": "node mcp-server/test/mcp.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anbongu/nagne-mcp.git"
+  },
+  "homepage": "https://anbongu.github.io/nagne-mcp/",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "apify",
+    "b2b",
+    "buying-signals",
+    "clearbit-alternative",
+    "opencorporates",
+    "sec-form-d",
+    "gleif",
+    "ats",
+    "greenhouse",
+    "ashby",
+    "lever",
+    "workable",
+    "clay",
+    "n8n",
+    "crypto-arbitrage",
+    "kimchi-premium",
+    "kbeauty",
+    "oliveyoung",
+    "kpop",
+    "weverse",
+    "x402"
+  ],
+  "author": "Nagne (https://apify.com/nagne)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

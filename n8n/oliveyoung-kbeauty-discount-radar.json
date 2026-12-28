@@ -1,0 +1,147 @@
+{
+  "name": "Nagne — Olive Young K-Beauty Discount Radar (Daily)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Nagne Verified Workflow: Nagne — Olive Young K-Beauty Discount Radar (Daily)\n1. Set `APIFY_TOKEN` in n8n (Settings > Variables or Header Auth credential).\n2. Customize filters in the HTTP Request node.\n3. Connect Slack, Discord, Email, Clay, or HubSpot downstream.",
+        "height": 140,
+        "width": 440
+      },
+      "id": "note-oliveyoungkb",
+      "name": "Setup Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        200,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "oy-cron-1",
+      "name": "Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/nagne~nagne-oliveyoung-trends/run-sync-get-dataset-items?memory=256",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"full\",\n  \"categories\": [\"skincare\", \"suncare\", \"face_masks\"],\n  \"minDiscountPct\": 25,\n  \"minRating\": 4.5,\n  \"excludeSoldOut\": true,\n  \"maxItems\": 15\n}"
+      },
+      "id": "oy-http-1",
+      "name": "Fetch Olive Young Deals (Nagne)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.discountPct}}",
+              "operation": "largerEqual",
+              "value2": 25
+            }
+          ]
+        }
+      },
+      "id": "oy-if-1",
+      "name": "Filter 25%+ Off",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        740,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SLACK_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"🧴 *K-Beauty Deal*: {{$json.brandNameEn}} — {{$json.productNameEn}}\\nPrice: ${{$json.salePriceUsd}} (was ${{$json.originalPriceUsd}}, -{{$json.discountPct}}%) | Rating: {{$json.ratingScore}} ({{$json.reviewCount}} rev) | Stock: {{$json.stockQty}}\\n{{$json.productUrl}}\"\n}"
+      },
+      "id": "oy-slack-1",
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Olive Young Deals (Nagne)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Olive Young Deals (Nagne)": {
+      "main": [
+        [
+          {
+            "node": "Filter 25%+ Off",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter 25%+ Off": {
+      "main": [
+        [
+          {
+            "node": "Notify Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

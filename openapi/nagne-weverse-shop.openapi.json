@@ -1,0 +1,980 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nagne — Weverse Shop K-Pop Merch & FX API",
+    "version": "4.0.0",
+    "description": "Extracts live Weverse Shop K-Pop merch, albums, pre-order drops, SALE/SOLD_OUT stock status, and actionable USD vs KRW storefront FX arbitrage (usdVsKrwPremiumPct, cheaperStorefront, savingsUsd) across 160+ artists including BTS, SEVENTEEN, BLACKPINK, TXT, and ENHYPEN. Runs Pure HTTP in under 5 seconds median with multi-artist batching, dual-mode Standby HTTP support, and 24-hour idempotency dedupe. USE WHEN: monitoring K-Pop merch restocks, comparing KRW vs USD checkout prices, or feeding AI shopping and reseller agents. DO NOT USE WHEN: automating checkout purchases or accessing private fan memberships. All-in Pay-Per-Event pricing is $5.00/1,000 products ($0.005/record) or $0.01/artist directory (isPPEPlatformUsagePaidByUser: false); empty and invalid calls cost $0.00; MCP and x402 USDC ready.",
+    "contact": {
+      "name": "Nagne B2A",
+      "url": "https://apify.com/nagne/nagne-weverse-shop"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://nagne--nagne-weverse-shop.apify.actor",
+      "description": "Apify Server Actor Endpoint (Bearer Apify API token or x402 AGI token required)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "checkHealth",
+        "summary": "Liveness & readiness check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/run": {
+      "get": {
+        "operationId": "runActorGet",
+        "summary": "Query nagne-weverse-shop via GET query parameters",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "Use 'preview' for a free budget-capped sample (up to 5 records + exact full-run cost estimate in meta.agent_instruction) or 'full' to return up to maxItems.",
+            "schema": {
+              "type": "string",
+              "description": "Use 'preview' for a free budget-capped sample (up to 5 records + exact full-run cost estimate in meta.agent_instruction) or 'full' to return up to maxItems.",
+              "enum": [
+                "full",
+                "preview"
+              ],
+              "default": "full",
+              "example": "preview"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "description": "'products' fetches merch/album listings and arbitrage metrics for one or more artists. 'list_artists' returns the 160+ artist directory with artistIds (flat $0.01 one-time call).",
+            "schema": {
+              "type": "string",
+              "description": "'products' fetches merch/album listings and arbitrage metrics for one or more artists. 'list_artists' returns the 160+ artist directory with artistIds (flat $0.01 one-time call).",
+              "enum": [
+                "products",
+                "list_artists"
+              ],
+              "default": "products",
+              "example": "products"
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Hard ceiling on returned records (1-200; default 10 for <5s agent calls) so AI agents cap Pay-Per-Event spend predictably.",
+            "schema": {
+              "type": "integer",
+              "description": "Hard ceiling on returned records (1-200; default 10 for <5s agent calls) so AI agents cap Pay-Per-Event spend predictably.",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 200,
+              "example": 10
+            }
+          },
+          {
+            "name": "artists",
+            "in": "query",
+            "required": false,
+            "description": "Query multiple artists in one run (interleaved round-robin so every artist is represented). Supports aliases like 'TXT', 'SKZ', 'SVT', 'BP', 'BND', or numeric artistIds. When set, overrides single 'artist'. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "artist",
+            "in": "query",
+            "required": false,
+            "description": "Fallback single artist when 'artists' array is empty. Case-insensitive name, alias (e.g. 'BTS', 'SEVENTEEN', 'BLACKPINK', 'LE SSERAFIM', 'TXT', 'ENHYPEN'), or numeric Weverse artistId (e.g. '2').",
+            "schema": {
+              "type": "string",
+              "description": "Fallback single artist when 'artists' array is empty. Case-insensitive name, alias (e.g. 'BTS', 'SEVENTEEN', 'BLACKPINK', 'LE SSERAFIM', 'TXT', 'ENHYPEN'), or numeric Weverse artistId (e.g. '2').",
+              "default": "BTS",
+              "example": "BTS"
+            }
+          },
+          {
+            "name": "currency",
+            "in": "query",
+            "required": false,
+            "description": "Primary storefront currency to query.",
+            "schema": {
+              "type": "string",
+              "description": "Primary storefront currency to query.",
+              "enum": [
+                "USD",
+                "KRW",
+                "JPY",
+                "CNY",
+                "MXN"
+              ],
+              "default": "USD",
+              "example": "USD"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Storefront category name (e.g. 'NEW', 'Album', 'Merch', 'Tour Merch', 'DVD/Media'), numeric categoryId, or 'ALL' to scan multiple categories.",
+            "schema": {
+              "type": "string",
+              "description": "Storefront category name (e.g. 'NEW', 'Album', 'Merch', 'Tour Merch', 'DVD/Media'), numeric categoryId, or 'ALL' to scan multiple categories.",
+              "default": "NEW",
+              "example": "NEW"
+            }
+          },
+          {
+            "name": "statusFilter",
+            "in": "query",
+            "required": false,
+            "description": "Filter products by exact real-time availability status.",
+            "schema": {
+              "type": "string",
+              "description": "Filter products by exact real-time availability status.",
+              "enum": [
+                "ALL",
+                "SALE",
+                "TO_BE_SOLD",
+                "SOLD_OUT"
+              ],
+              "default": "ALL",
+              "example": "ALL"
+            }
+          },
+          {
+            "name": "inStockOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, excludes SOLD_OUT and TO_BE_SOLD items and returns only purchasable SALE items.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, excludes SOLD_OUT and TO_BE_SOLD items and returns only purchasable SALE items.",
+              "default": false,
+              "example": false
+            }
+          },
+          {
+            "name": "preOrderOnly",
+            "in": "query",
+            "required": false,
+            "description": "When true, returns only items carrying the PRE_ORDER flag.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, returns only items carrying the PRE_ORDER flag.",
+              "default": false,
+              "example": false
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring filter applied to product name, artistName, and categoryName (or artist names when action='list_artists').",
+            "schema": {
+              "type": "string",
+              "description": "Case-insensitive substring filter applied to product name, artistName, and categoryName (or artist names when action='list_artists').",
+              "example": "TOUR"
+            }
+          },
+          {
+            "name": "includeKrwComparison",
+            "in": "query",
+            "required": false,
+            "description": "Cross-fetches KRW and USD storefronts to compute usdPrice, krwPrice, krwPriceInUsd, impliedFxRate, usdVsKrwPremiumPct, cheaperStorefront, and savingsUsd.",
+            "schema": {
+              "type": "boolean",
+              "description": "Cross-fetches KRW and USD storefronts to compute usdPrice, krwPrice, krwPriceInUsd, impliedFxRate, usdVsKrwPremiumPct, cheaperStorefront, and savingsUsd.",
+              "default": true,
+              "example": true
+            }
+          },
+          {
+            "name": "includeDetails",
+            "in": "query",
+            "required": false,
+            "description": "Fetches individual product pages for saleStartAt, preOrder info, shipping, and orderLimitInfo (capped at 10 items per run).",
+            "schema": {
+              "type": "boolean",
+              "description": "Fetches individual product pages for saleStartAt, preOrder info, shipping, and orderLimitInfo (capped at 10 items per run).",
+              "default": false,
+              "example": false
+            }
+          },
+          {
+            "name": "idempotencyKey",
+            "in": "query",
+            "required": false,
+            "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+            "schema": {
+              "type": "string",
+              "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "description": "When false (default, agent-safe), invalid artist queries return status='invalid_input' with suggestedArtists and $0.00 charged instead of crashing the run.",
+            "schema": {
+              "type": "boolean",
+              "description": "When false (default, agent-safe), invalid artist queries return status='invalid_input' with suggestedArtists and $0.00 charged instead of crashing the run.",
+              "default": false,
+              "example": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "saleId": {
+                            "type": "number",
+                            "description": "Unique Weverse Shop numeric SKU sale identifier.",
+                            "example": 76548
+                          },
+                          "artistId": {
+                            "type": "number",
+                            "description": "Weverse Shop numeric artist identifier.",
+                            "example": 2
+                          },
+                          "artistName": {
+                            "type": "string",
+                            "description": "Official artist name on Weverse Shop.",
+                            "example": "BTS"
+                          },
+                          "categoryName": {
+                            "type": "string",
+                            "description": "Storefront category label scanned.",
+                            "example": "NEW"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Product listing title (or artist name when action='list_artists').",
+                            "example": "BTS WORLD TOUR ‘ARIRANG’ IN NEW JERSEY"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Live inventory status: SALE, TO_BE_SOLD, or SOLD_OUT.",
+                            "example": "SALE"
+                          },
+                          "isSoldOut": {
+                            "type": "boolean",
+                            "description": "True when status equals SOLD_OUT.",
+                            "example": false
+                          },
+                          "isPreOrder": {
+                            "type": "boolean",
+                            "description": "True when product carries the PRE_ORDER icon badge.",
+                            "example": true
+                          },
+                          "icons": {
+                            "type": "array",
+                            "description": "Raw storefront badges such as PRE_ORDER, BENEFIT, EXCLUSIVE.",
+                            "example": [
+                              "PRE_ORDER",
+                              "BENEFIT"
+                            ],
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "currency": {
+                            "type": "string",
+                            "description": "Currency code of the primary queried storefront.",
+                            "example": "USD"
+                          },
+                          "originalPrice": {
+                            "type": "number",
+                            "description": "List price in primary currency.",
+                            "example": 90
+                          },
+                          "salePrice": {
+                            "type": "number",
+                            "description": "Current selling price in primary currency.",
+                            "example": 90
+                          },
+                          "discountPercent": {
+                            "type": "number",
+                            "description": "Percentage discount off originalPrice.",
+                            "example": 0
+                          },
+                          "usdPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Exact price on the Weverse USD storefront.",
+                            "example": 90
+                          },
+                          "krwPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Exact price on the Weverse KRW storefront.",
+                            "example": 114300
+                          },
+                          "krwPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "KRW storefront price converted to USD at live market FX rate.",
+                            "example": 85.68
+                          },
+                          "marketFxUsdKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Live spot USD/KRW exchange rate used for comparison.",
+                            "example": 1334
+                          },
+                          "fxSource": {
+                            "type": "string",
+                            "description": "FX rate provider provenance (naver_fx_live, er_api_live, or fallback_1400).",
+                            "example": "naver_fx_live"
+                          },
+                          "impliedFxRate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Ratio of krwPrice / usdPrice showing Weverse's baked-in FX rate.",
+                            "example": 1270
+                          },
+                          "usdVsKrwPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Percentage markup (+) or discount (-) of the USD storefront relative to the KRW storefront at spot FX.",
+                            "example": 5.04
+                          },
+                          "cheaperStorefront": {
+                            "type": "string",
+                            "description": "Actionable buying decision: KRW, USD, EQUAL, or SINGLE_STOREFRONT.",
+                            "example": "KRW"
+                          },
+                          "savingsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Absolute USD price gap saved by choosing cheaperStorefront.",
+                            "example": 4.32
+                          },
+                          "deliveryDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Estimated shipping start timestamp (ISO 8601).",
+                            "example": "2027-01-19T17:01:00+09:00"
+                          },
+                          "goodsType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Fulfillment type such as DELIVERY or DIGITAL.",
+                            "example": "DELIVERY"
+                          },
+                          "partnerCode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Regional fulfillment storefront code (e.g. WEV_US, WEV_GLOBAL).",
+                            "example": "WEV_US"
+                          },
+                          "thumbnailUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Product thumbnail image URL.",
+                            "example": "https://cdn-contents.weverseshop.io/public/shop/example.png"
+                          },
+                          "productUrl": {
+                            "type": "string",
+                            "description": "Direct link to the Weverse Shop listing.",
+                            "example": "https://shop.weverse.io/en/shop/USD/artists/2/sales/76548"
+                          },
+                          "shortName": {
+                            "type": "string",
+                            "description": "Short display name (returned in action='list_artists').",
+                            "example": "BTS"
+                          },
+                          "shopUrl": {
+                            "type": "string",
+                            "description": "Artist shop link (returned in action='list_artists').",
+                            "example": "https://shop.weverse.io/en/shop/USD/artists/2/categories"
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "UTC ISO 8601 timestamp when the record was retrieved.",
+                            "example": "2026-12-24T17:01:21.936Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "runActorPost",
+        "summary": "Execute nagne-weverse-shop via JSON body (recommended for Clay HTTP API & Custom GPT Actions)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "description": "Use 'preview' for a free budget-capped sample (up to 5 records + exact full-run cost estimate in meta.agent_instruction) or 'full' to return up to maxItems.",
+                    "enum": [
+                      "full",
+                      "preview"
+                    ],
+                    "default": "full",
+                    "example": "preview"
+                  },
+                  "action": {
+                    "type": "string",
+                    "description": "'products' fetches merch/album listings and arbitrage metrics for one or more artists. 'list_artists' returns the 160+ artist directory with artistIds (flat $0.01 one-time call).",
+                    "enum": [
+                      "products",
+                      "list_artists"
+                    ],
+                    "default": "products",
+                    "example": "products"
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "description": "Hard ceiling on returned records (1-200; default 10 for <5s agent calls) so AI agents cap Pay-Per-Event spend predictably.",
+                    "default": 10,
+                    "minimum": 1,
+                    "maximum": 200,
+                    "example": 10
+                  },
+                  "artists": {
+                    "type": "array",
+                    "description": "Query multiple artists in one run (interleaved round-robin so every artist is represented). Supports aliases like 'TXT', 'SKZ', 'SVT', 'BP', 'BND', or numeric artistIds. When set, overrides single 'artist'.",
+                    "example": [
+                      "BTS",
+                      "SEVENTEEN"
+                    ],
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "artist": {
+                    "type": "string",
+                    "description": "Fallback single artist when 'artists' array is empty. Case-insensitive name, alias (e.g. 'BTS', 'SEVENTEEN', 'BLACKPINK', 'LE SSERAFIM', 'TXT', 'ENHYPEN'), or numeric Weverse artistId (e.g. '2').",
+                    "default": "BTS",
+                    "example": "BTS"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "description": "Primary storefront currency to query.",
+                    "enum": [
+                      "USD",
+                      "KRW",
+                      "JPY",
+                      "CNY",
+                      "MXN"
+                    ],
+                    "default": "USD",
+                    "example": "USD"
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "Storefront category name (e.g. 'NEW', 'Album', 'Merch', 'Tour Merch', 'DVD/Media'), numeric categoryId, or 'ALL' to scan multiple categories.",
+                    "default": "NEW",
+                    "example": "NEW"
+                  },
+                  "statusFilter": {
+                    "type": "string",
+                    "description": "Filter products by exact real-time availability status.",
+                    "enum": [
+                      "ALL",
+                      "SALE",
+                      "TO_BE_SOLD",
+                      "SOLD_OUT"
+                    ],
+                    "default": "ALL",
+                    "example": "ALL"
+                  },
+                  "inStockOnly": {
+                    "type": "boolean",
+                    "description": "When true, excludes SOLD_OUT and TO_BE_SOLD items and returns only purchasable SALE items.",
+                    "default": false,
+                    "example": false
+                  },
+                  "preOrderOnly": {
+                    "type": "boolean",
+                    "description": "When true, returns only items carrying the PRE_ORDER flag.",
+                    "default": false,
+                    "example": false
+                  },
+                  "keyword": {
+                    "type": "string",
+                    "description": "Case-insensitive substring filter applied to product name, artistName, and categoryName (or artist names when action='list_artists').",
+                    "example": "TOUR"
+                  },
+                  "includeKrwComparison": {
+                    "type": "boolean",
+                    "description": "Cross-fetches KRW and USD storefronts to compute usdPrice, krwPrice, krwPriceInUsd, impliedFxRate, usdVsKrwPremiumPct, cheaperStorefront, and savingsUsd.",
+                    "default": true,
+                    "example": true
+                  },
+                  "includeDetails": {
+                    "type": "boolean",
+                    "description": "Fetches individual product pages for saleStartAt, preOrder info, shipping, and orderLimitInfo (capped at 10 items per run).",
+                    "default": false,
+                    "example": false
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+                    "maxLength": 128
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "description": "When false (default, agent-safe), invalid artist queries return status='invalid_input' with suggestedArtists and $0.00 charged instead of crashing the run.",
+                    "default": false,
+                    "example": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "saleId": {
+                            "type": "number",
+                            "description": "Unique Weverse Shop numeric SKU sale identifier.",
+                            "example": 76548
+                          },
+                          "artistId": {
+                            "type": "number",
+                            "description": "Weverse Shop numeric artist identifier.",
+                            "example": 2
+                          },
+                          "artistName": {
+                            "type": "string",
+                            "description": "Official artist name on Weverse Shop.",
+                            "example": "BTS"
+                          },
+                          "categoryName": {
+                            "type": "string",
+                            "description": "Storefront category label scanned.",
+                            "example": "NEW"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Product listing title (or artist name when action='list_artists').",
+                            "example": "BTS WORLD TOUR ‘ARIRANG’ IN NEW JERSEY"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Live inventory status: SALE, TO_BE_SOLD, or SOLD_OUT.",
+                            "example": "SALE"
+                          },
+                          "isSoldOut": {
+                            "type": "boolean",
+                            "description": "True when status equals SOLD_OUT.",
+                            "example": false
+                          },
+                          "isPreOrder": {
+                            "type": "boolean",
+                            "description": "True when product carries the PRE_ORDER icon badge.",
+                            "example": true
+                          },
+                          "icons": {
+                            "type": "array",
+                            "description": "Raw storefront badges such as PRE_ORDER, BENEFIT, EXCLUSIVE.",
+                            "example": [
+                              "PRE_ORDER",
+                              "BENEFIT"
+                            ],
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "currency": {
+                            "type": "string",
+                            "description": "Currency code of the primary queried storefront.",
+                            "example": "USD"
+                          },
+                          "originalPrice": {
+                            "type": "number",
+                            "description": "List price in primary currency.",
+                            "example": 90
+                          },
+                          "salePrice": {
+                            "type": "number",
+                            "description": "Current selling price in primary currency.",
+                            "example": 90
+                          },
+                          "discountPercent": {
+                            "type": "number",
+                            "description": "Percentage discount off originalPrice.",
+                            "example": 0
+                          },
+                          "usdPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Exact price on the Weverse USD storefront.",
+                            "example": 90
+                          },
+                          "krwPrice": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Exact price on the Weverse KRW storefront.",
+                            "example": 114300
+                          },
+                          "krwPriceInUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "KRW storefront price converted to USD at live market FX rate.",
+                            "example": 85.68
+                          },
+                          "marketFxUsdKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Live spot USD/KRW exchange rate used for comparison.",
+                            "example": 1334
+                          },
+                          "fxSource": {
+                            "type": "string",
+                            "description": "FX rate provider provenance (naver_fx_live, er_api_live, or fallback_1400).",
+                            "example": "naver_fx_live"
+                          },
+                          "impliedFxRate": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Ratio of krwPrice / usdPrice showing Weverse's baked-in FX rate.",
+                            "example": 1270
+                          },
+                          "usdVsKrwPremiumPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Percentage markup (+) or discount (-) of the USD storefront relative to the KRW storefront at spot FX.",
+                            "example": 5.04
+                          },
+                          "cheaperStorefront": {
+                            "type": "string",
+                            "description": "Actionable buying decision: KRW, USD, EQUAL, or SINGLE_STOREFRONT.",
+                            "example": "KRW"
+                          },
+                          "savingsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Absolute USD price gap saved by choosing cheaperStorefront.",
+                            "example": 4.32
+                          },
+                          "deliveryDate": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Estimated shipping start timestamp (ISO 8601).",
+                            "example": "2027-01-19T17:01:00+09:00"
+                          },
+                          "goodsType": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Fulfillment type such as DELIVERY or DIGITAL.",
+                            "example": "DELIVERY"
+                          },
+                          "partnerCode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Regional fulfillment storefront code (e.g. WEV_US, WEV_GLOBAL).",
+                            "example": "WEV_US"
+                          },
+                          "thumbnailUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Product thumbnail image URL.",
+                            "example": "https://cdn-contents.weverseshop.io/public/shop/example.png"
+                          },
+                          "productUrl": {
+                            "type": "string",
+                            "description": "Direct link to the Weverse Shop listing.",
+                            "example": "https://shop.weverse.io/en/shop/USD/artists/2/sales/76548"
+                          },
+                          "shortName": {
+                            "type": "string",
+                            "description": "Short display name (returned in action='list_artists').",
+                            "example": "BTS"
+                          },
+                          "shopUrl": {
+                            "type": "string",
+                            "description": "Artist shop link (returned in action='list_artists').",
+                            "example": "https://shop.weverse.io/en/shop/USD/artists/2/categories"
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "UTC ISO 8601 timestamp when the record was retrieved.",
+                            "example": "2026-12-24T17:01:21.936Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcpStreamableHttp",
+        "summary": "Native Streamable-HTTP MCP JSON-RPC 2.0 endpoint for nagne-weverse-shop",
+        "description": "Supports initialize, ping, tools/list, and tools/call with structuredContent and outputSchema.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Retrieve this OpenAPI schema document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON document"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Apify API token or x402 prepaid token minted via https://agi.apify.com"
+      }
+    }
+  }
+}

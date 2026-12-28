@@ -1,0 +1,1203 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nagne — Olive Young & Sasa HK K-Beauty Arbitrage API",
+    "version": "4.0.0",
+    "description": "Extracts live Olive Young Global K-Beauty best-seller rankings across 15 categories in English and USD with discounts, ratings, review counts, stock quantities, and cross-border price comparison against Hong Kong Sasa Global (sasa.com) including cheaperAsianStore and crossBorderSavingsUsd. Runs Pure HTTP in under 4 seconds median with dual-mode Standby HTTP support and 24-hour idempotency dedupe. USE WHEN: sourcing K-Beauty winners for TikTok Shop or Amazon, comparing Korea vs Hong Kong beauty margins, or tracking sasa_kbeauty_deals. DO NOT USE WHEN: scraping logged-in retail accounts or private customer reviews. All-in Pay-Per-Event pricing is $3.00/1,000 products ($0.003/SKU) or $0.005/list_categories (isPPEPlatformUsagePaidByUser: false); empty and invalid calls cost $0.00; MCP and x402 USDC ready.",
+    "contact": {
+      "name": "Nagne B2A",
+      "url": "https://apify.com/nagne/nagne-oliveyoung-trends"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://nagne--nagne-oliveyoung-trends.apify.actor",
+      "description": "Apify Server Actor Endpoint (Bearer Apify API token or x402 AGI token required)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "checkHealth",
+        "summary": "Liveness & readiness check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Service healthy",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/run": {
+      "get": {
+        "operationId": "runActorGet",
+        "summary": "Query nagne-oliveyoung-trends via GET query parameters",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "description": "full (default) returns billed K-beauty products or deals; preview returns up to 3 verified records free ($0.00).",
+            "schema": {
+              "type": "string",
+              "description": "full (default) returns billed K-beauty products or deals; preview returns up to 3 verified records free ($0.00).",
+              "enum": [
+                "full",
+                "preview"
+              ],
+              "default": "full"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "description": "products fetches Olive Young Global best-sellers (with optional Sasa HK comparison); sasa_kbeauty_deals returns discounted K-beauty deals on Sasa Global; list_categories lists category catalog counts.",
+            "schema": {
+              "type": "string",
+              "description": "products fetches Olive Young Global best-sellers (with optional Sasa HK comparison); sasa_kbeauty_deals returns discounted K-beauty deals on Sasa Global; list_categories lists category catalog counts.",
+              "enum": [
+                "products",
+                "sasa_kbeauty_deals",
+                "list_categories"
+              ],
+              "default": "products"
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records to return (1-200; default 10 for <4s agent calls). Preview mode caps at 3 free.",
+            "schema": {
+              "type": "integer",
+              "description": "Maximum number of records to return (1-200; default 10 for <4s agent calls). Preview mode caps at 3 free.",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "required": false,
+            "description": "One or more verified Olive Young Global category slugs (e.g. ['skincare', 'suncare', 'face_masks']). Overrides single category when non-empty. (comma-separated values)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Single category slug used when categories is empty. Defaults to ALL.",
+            "schema": {
+              "type": "string",
+              "description": "Single category slug used when categories is empty. Defaults to ALL.",
+              "enum": [
+                "ALL",
+                "skincare",
+                "makeup",
+                "face_masks",
+                "suncare",
+                "hair",
+                "bath_body",
+                "tools_brushes",
+                "mens_care",
+                "wellness",
+                "supplements",
+                "food_drink",
+                "kpop_merch",
+                "value_sets",
+                "accessories"
+              ],
+              "default": "ALL"
+            }
+          },
+          {
+            "name": "includeSasaComparison",
+            "in": "query",
+            "required": false,
+            "description": "When true (default), cross-checks each brand/product against Hong Kong Sasa Global (sasa.com) in USD to compute cheaperAsianStore and crossBorderSavingsUsd.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true (default), cross-checks each brand/product against Hong Kong Sasa Global (sasa.com) in USD to compute cheaperAsianStore and crossBorderSavingsUsd.",
+              "default": true
+            }
+          },
+          {
+            "name": "brandFilter",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring matching brandNameEn or brandNameKr (e.g. 'ROUND LAB', 'COSRX', 'Torriden', 'Laneige').",
+            "schema": {
+              "type": "string",
+              "description": "Case-insensitive substring matching brandNameEn or brandNameKr (e.g. 'ROUND LAB', 'COSRX', 'Torriden', 'Laneige').",
+              "maxLength": 80,
+              "default": ""
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive substring matching product title or brand (e.g. 'serum', 'sunscreen', 'cushion').",
+            "schema": {
+              "type": "string",
+              "description": "Case-insensitive substring matching product title or brand (e.g. 'serum', 'sunscreen', 'cushion').",
+              "maxLength": 80,
+              "default": ""
+            }
+          },
+          {
+            "name": "minDiscountPct",
+            "in": "query",
+            "required": false,
+            "description": "Only include products discounted by at least this percentage (0-90).",
+            "schema": {
+              "type": "number",
+              "description": "Only include products discounted by at least this percentage (0-90).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "maxPriceUsd",
+            "in": "query",
+            "required": false,
+            "description": "Optional ceiling for salePriceUsd (0 means no cap).",
+            "schema": {
+              "type": "number",
+              "description": "Optional ceiling for salePriceUsd (0 means no cap).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 5000
+            }
+          },
+          {
+            "name": "minRating",
+            "in": "query",
+            "required": false,
+            "description": "Only include products with ratingScore >= minRating (0 disables filter).",
+            "schema": {
+              "type": "number",
+              "description": "Only include products with ratingScore >= minRating (0 disables filter).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "description": "Only include products with at least this many customer reviews (0 disables filter).",
+            "schema": {
+              "type": "integer",
+              "description": "Only include products with at least this many customer reviews (0 disables filter).",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          {
+            "name": "excludeSoldOut",
+            "in": "query",
+            "required": false,
+            "description": "When true, excludes items where isSoldOut is true.",
+            "schema": {
+              "type": "boolean",
+              "description": "When true, excludes items where isSoldOut is true.",
+              "default": false
+            }
+          },
+          {
+            "name": "idempotencyKey",
+            "in": "query",
+            "required": false,
+            "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+            "schema": {
+              "type": "string",
+              "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+              "maxLength": 128
+            }
+          },
+          {
+            "name": "strict",
+            "in": "query",
+            "required": false,
+            "description": "When false (default), unknown categories return status='invalid_input' with $0.00 charged. When true, throws InputValidationError.",
+            "schema": {
+              "type": "boolean",
+              "description": "When false (default), unknown categories return status='invalid_input' with $0.00 charged. When true, throws InputValidationError.",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "recordType": {
+                            "type": "string",
+                            "description": "product or category.",
+                            "example": "product"
+                          },
+                          "rank": {
+                            "type": "number",
+                            "description": "1-based rank across the filtered result pool.",
+                            "example": 1
+                          },
+                          "categoryRank": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Original 1-100 rank inside the fetched category.",
+                            "example": 1
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Verified Olive Young category slug.",
+                            "example": "skincare"
+                          },
+                          "categoryNameEn": {
+                            "type": "string",
+                            "description": "English category name.",
+                            "example": "Skincare"
+                          },
+                          "categoryId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Olive Young internal ctgrNo identifier.",
+                            "example": "1000000008"
+                          },
+                          "productId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Olive Young Global prdtNo SKU code.",
+                            "example": "GA261145160"
+                          },
+                          "brandId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Olive Young internal brandNo identifier.",
+                            "example": "B00314"
+                          },
+                          "brandNameEn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official English brand name.",
+                            "example": "JUNGSAEMMOOL"
+                          },
+                          "brandNameKr": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official Korean brand name.",
+                            "example": "정샘물"
+                          },
+                          "productNameEn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official English product title from Olive Young Global.",
+                            "example": "JUNGSAEMMOOL Essential Skin Nuder Cushion"
+                          },
+                          "productNameKr": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Original Korean product title.",
+                            "example": "정샘물 에센셜 스킨 누더 쿠션"
+                          },
+                          "originalPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Original USD list price before promotion.",
+                            "example": 45
+                          },
+                          "salePriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Current USD sale price.",
+                            "example": 36
+                          },
+                          "savingsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Absolute USD discount savings.",
+                            "example": 9
+                          },
+                          "discountPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Discount percentage off original USD price.",
+                            "example": 20
+                          },
+                          "salePriceKrwApprox": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "USD sale price converted to KRW at live spot FX.",
+                            "example": 48420
+                          },
+                          "fxUsdKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Live USD/KRW rate used for KRW reference.",
+                            "example": 1345
+                          },
+                          "fxSource": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "FX rate provenance (naver_fx_live, er_api_live, or fallback_1400).",
+                            "example": "naver_fx_live"
+                          },
+                          "ratingScore": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Average customer rating (0-5 scale).",
+                            "example": 4.8
+                          },
+                          "reviewCount": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Total customer review count.",
+                            "example": 228
+                          },
+                          "stockQty": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Reported available stock units.",
+                            "example": 630
+                          },
+                          "isSoldOut": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if currently out of stock.",
+                            "example": false
+                          },
+                          "isBest": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if flagged as best-seller.",
+                            "example": true
+                          },
+                          "isNew": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if flagged as new arrival.",
+                            "example": false
+                          },
+                          "isFlashDeal": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if included in flash deal promotion.",
+                            "example": false
+                          },
+                          "hasCoupon": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if extra coupon applies.",
+                            "example": false
+                          },
+                          "hasFreeGift": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if free gift promotion is active.",
+                            "example": false
+                          },
+                          "catalogCount": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Total SKU count in category (list_categories action).",
+                            "example": 3340
+                          },
+                          "imageUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Full CDN product thumbnail URL.",
+                            "example": "https://cdn-image.oliveyoung.com/catalog/product/example.jpg"
+                          },
+                          "productUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Olive Young Global product URL.",
+                            "example": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145160"
+                          },
+                          "sasaMatchedTitle": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Matched K-beauty product title on Hong Kong Sasa Global.",
+                            "example": "Laneige Water Bank Blue Hyaluronic Cream 50ml"
+                          },
+                          "sasaPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Sasa Global sale price normalized to USD.",
+                            "example": 29.33
+                          },
+                          "sasaOriginalPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Sasa Global original price normalized to USD.",
+                            "example": 38.5
+                          },
+                          "sasaDiscountPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Discount percentage on Sasa Global.",
+                            "example": 23.8
+                          },
+                          "sasaMatchType": {
+                            "type": "string",
+                            "description": "EXACT_OR_CLOSE_SKU, BRAND_BENCHMARK, SASA_DIRECT, or NONE.",
+                            "example": "BRAND_BENCHMARK"
+                          },
+                          "cheaperAsianStore": {
+                            "type": "string",
+                            "description": "OLIVEYOUNG, SASA_HK, EQUAL, or OLIVEYOUNG_ONLY.",
+                            "example": "OLIVEYOUNG"
+                          },
+                          "crossBorderSavingsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Absolute USD price gap between Olive Young Global and Sasa Global.",
+                            "example": 6.67
+                          },
+                          "sasaUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Sasa Global product URL.",
+                            "example": "https://www.sasa.com/products/109790008025"
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "UTC ISO 8601 timestamp when fetched.",
+                            "example": "2026-12-24T18:30:00.000Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      },
+      "post": {
+        "operationId": "runActorPost",
+        "summary": "Execute nagne-oliveyoung-trends via JSON body (recommended for Clay HTTP API & Custom GPT Actions)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "type": "string",
+                    "description": "full (default) returns billed K-beauty products or deals; preview returns up to 3 verified records free ($0.00).",
+                    "enum": [
+                      "full",
+                      "preview"
+                    ],
+                    "default": "full"
+                  },
+                  "action": {
+                    "type": "string",
+                    "description": "products fetches Olive Young Global best-sellers (with optional Sasa HK comparison); sasa_kbeauty_deals returns discounted K-beauty deals on Sasa Global; list_categories lists category catalog counts.",
+                    "enum": [
+                      "products",
+                      "sasa_kbeauty_deals",
+                      "list_categories"
+                    ],
+                    "default": "products"
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "description": "Maximum number of records to return (1-200; default 10 for <4s agent calls). Preview mode caps at 3 free.",
+                    "default": 10,
+                    "minimum": 1,
+                    "maximum": 200
+                  },
+                  "categories": {
+                    "type": "array",
+                    "description": "One or more verified Olive Young Global category slugs (e.g. ['skincare', 'suncare', 'face_masks']). Overrides single category when non-empty.",
+                    "maxItems": 15,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "category": {
+                    "type": "string",
+                    "description": "Single category slug used when categories is empty. Defaults to ALL.",
+                    "enum": [
+                      "ALL",
+                      "skincare",
+                      "makeup",
+                      "face_masks",
+                      "suncare",
+                      "hair",
+                      "bath_body",
+                      "tools_brushes",
+                      "mens_care",
+                      "wellness",
+                      "supplements",
+                      "food_drink",
+                      "kpop_merch",
+                      "value_sets",
+                      "accessories"
+                    ],
+                    "default": "ALL"
+                  },
+                  "includeSasaComparison": {
+                    "type": "boolean",
+                    "description": "When true (default), cross-checks each brand/product against Hong Kong Sasa Global (sasa.com) in USD to compute cheaperAsianStore and crossBorderSavingsUsd.",
+                    "default": true
+                  },
+                  "brandFilter": {
+                    "type": "string",
+                    "description": "Case-insensitive substring matching brandNameEn or brandNameKr (e.g. 'ROUND LAB', 'COSRX', 'Torriden', 'Laneige').",
+                    "maxLength": 80,
+                    "default": ""
+                  },
+                  "keyword": {
+                    "type": "string",
+                    "description": "Case-insensitive substring matching product title or brand (e.g. 'serum', 'sunscreen', 'cushion').",
+                    "maxLength": 80,
+                    "default": ""
+                  },
+                  "minDiscountPct": {
+                    "type": "number",
+                    "description": "Only include products discounted by at least this percentage (0-90).",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 90
+                  },
+                  "maxPriceUsd": {
+                    "type": "number",
+                    "description": "Optional ceiling for salePriceUsd (0 means no cap).",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 5000
+                  },
+                  "minRating": {
+                    "type": "number",
+                    "description": "Only include products with ratingScore >= minRating (0 disables filter).",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "minReviews": {
+                    "type": "integer",
+                    "description": "Only include products with at least this many customer reviews (0 disables filter).",
+                    "default": 0,
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "excludeSoldOut": {
+                    "type": "boolean",
+                    "description": "When true, excludes items where isSoldOut is true.",
+                    "default": false
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "description": "Optional client request ID to prevent duplicate PPE charges within 24 hours on retries.",
+                    "maxLength": 128
+                  },
+                  "strict": {
+                    "type": "boolean",
+                    "description": "When false (default), unknown categories return status='invalid_input' with $0.00 charged. When true, throws InputValidationError.",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured JSON result with meta, chargeLedger, and normalized items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "actor": {
+                      "type": "string"
+                    },
+                    "meta": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "queryMatchedTotal": {
+                          "type": "integer"
+                        },
+                        "returnedCount": {
+                          "type": "integer"
+                        },
+                        "unitPriceUsd": {
+                          "type": "number"
+                        },
+                        "chargedCostUsd": {
+                          "type": "number"
+                        },
+                        "agent_instruction": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "chargeLedger": {
+                      "type": "object",
+                      "properties": {
+                        "charged": {
+                          "type": "boolean"
+                        },
+                        "eventName": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "mode": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "recordType": {
+                            "type": "string",
+                            "description": "product or category.",
+                            "example": "product"
+                          },
+                          "rank": {
+                            "type": "number",
+                            "description": "1-based rank across the filtered result pool.",
+                            "example": 1
+                          },
+                          "categoryRank": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Original 1-100 rank inside the fetched category.",
+                            "example": 1
+                          },
+                          "category": {
+                            "type": "string",
+                            "description": "Verified Olive Young category slug.",
+                            "example": "skincare"
+                          },
+                          "categoryNameEn": {
+                            "type": "string",
+                            "description": "English category name.",
+                            "example": "Skincare"
+                          },
+                          "categoryId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Olive Young internal ctgrNo identifier.",
+                            "example": "1000000008"
+                          },
+                          "productId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Olive Young Global prdtNo SKU code.",
+                            "example": "GA261145160"
+                          },
+                          "brandId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Olive Young internal brandNo identifier.",
+                            "example": "B00314"
+                          },
+                          "brandNameEn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official English brand name.",
+                            "example": "JUNGSAEMMOOL"
+                          },
+                          "brandNameKr": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official Korean brand name.",
+                            "example": "정샘물"
+                          },
+                          "productNameEn": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Official English product title from Olive Young Global.",
+                            "example": "JUNGSAEMMOOL Essential Skin Nuder Cushion"
+                          },
+                          "productNameKr": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Original Korean product title.",
+                            "example": "정샘물 에센셜 스킨 누더 쿠션"
+                          },
+                          "originalPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Original USD list price before promotion.",
+                            "example": 45
+                          },
+                          "salePriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Current USD sale price.",
+                            "example": 36
+                          },
+                          "savingsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Absolute USD discount savings.",
+                            "example": 9
+                          },
+                          "discountPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Discount percentage off original USD price.",
+                            "example": 20
+                          },
+                          "salePriceKrwApprox": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "USD sale price converted to KRW at live spot FX.",
+                            "example": 48420
+                          },
+                          "fxUsdKrw": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Live USD/KRW rate used for KRW reference.",
+                            "example": 1345
+                          },
+                          "fxSource": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "FX rate provenance (naver_fx_live, er_api_live, or fallback_1400).",
+                            "example": "naver_fx_live"
+                          },
+                          "ratingScore": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Average customer rating (0-5 scale).",
+                            "example": 4.8
+                          },
+                          "reviewCount": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Total customer review count.",
+                            "example": 228
+                          },
+                          "stockQty": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Reported available stock units.",
+                            "example": 630
+                          },
+                          "isSoldOut": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if currently out of stock.",
+                            "example": false
+                          },
+                          "isBest": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if flagged as best-seller.",
+                            "example": true
+                          },
+                          "isNew": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if flagged as new arrival.",
+                            "example": false
+                          },
+                          "isFlashDeal": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if included in flash deal promotion.",
+                            "example": false
+                          },
+                          "hasCoupon": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if extra coupon applies.",
+                            "example": false
+                          },
+                          "hasFreeGift": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "True if free gift promotion is active.",
+                            "example": false
+                          },
+                          "catalogCount": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Total SKU count in category (list_categories action).",
+                            "example": 3340
+                          },
+                          "imageUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Full CDN product thumbnail URL.",
+                            "example": "https://cdn-image.oliveyoung.com/catalog/product/example.jpg"
+                          },
+                          "productUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Olive Young Global product URL.",
+                            "example": "https://global.oliveyoung.com/product/detail?prdtNo=GA261145160"
+                          },
+                          "sasaMatchedTitle": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Matched K-beauty product title on Hong Kong Sasa Global.",
+                            "example": "Laneige Water Bank Blue Hyaluronic Cream 50ml"
+                          },
+                          "sasaPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Sasa Global sale price normalized to USD.",
+                            "example": 29.33
+                          },
+                          "sasaOriginalPriceUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Sasa Global original price normalized to USD.",
+                            "example": 38.5
+                          },
+                          "sasaDiscountPct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Discount percentage on Sasa Global.",
+                            "example": 23.8
+                          },
+                          "sasaMatchType": {
+                            "type": "string",
+                            "description": "EXACT_OR_CLOSE_SKU, BRAND_BENCHMARK, SASA_DIRECT, or NONE.",
+                            "example": "BRAND_BENCHMARK"
+                          },
+                          "cheaperAsianStore": {
+                            "type": "string",
+                            "description": "OLIVEYOUNG, SASA_HK, EQUAL, or OLIVEYOUNG_ONLY.",
+                            "example": "OLIVEYOUNG"
+                          },
+                          "crossBorderSavingsUsd": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Absolute USD price gap between Olive Young Global and Sasa Global.",
+                            "example": 6.67
+                          },
+                          "sasaUrl": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Direct Sasa Global product URL.",
+                            "example": "https://www.sasa.com/products/109790008025"
+                          },
+                          "fetchedAt": {
+                            "type": "string",
+                            "description": "UTC ISO 8601 timestamp when fetched.",
+                            "example": "2026-12-24T18:30:00.000Z"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input ($0.00 charged)"
+          },
+          "401": {
+            "description": "Missing or invalid Apify Bearer token"
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "callMcpStreamableHttp",
+        "summary": "Native Streamable-HTTP MCP JSON-RPC 2.0 endpoint for nagne-oliveyoung-trends",
+        "description": "Supports initialize, ping, tools/list, and tools/call with structuredContent and outputSchema.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": {
+                    "type": "string",
+                    "enum": [
+                      "2.0"
+                    ]
+                  },
+                  "id": {
+                    "type": "integer"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response payload"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "summary": "Retrieve this OpenAPI schema document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI JSON document"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Apify API token or x402 prepaid token minted via https://agi.apify.com"
+      }
+    }
+  }
+}
