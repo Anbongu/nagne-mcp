@@ -56,7 +56,7 @@ function buildPreviewMeta(tool, matchedTotal, returnedCount, extra = {}) {
 }
 
 export async function runLocalLivePreview(tool, args = {}) {
-  const maxPreview = Math.min(3, Math.max(1, Number(args.maxItems) || 3));
+  const maxPreview = Math.min(2, Math.max(1, Number(args.maxItems) || 2));
 
   if (tool.name === 'b2b_buying_signals') {
     const rawDomains = [

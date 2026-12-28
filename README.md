@@ -1,26 +1,29 @@
 # Nagne MCP & OpenAPI 3.1 Suite (v3.0.0)
 
 [![Anbongu/nagne-mcp MCP server](https://glama.ai/mcp/servers/Anbongu/nagne-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Anbongu/nagne-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anbongu-nagne-mcp-7d45b3f8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anbongu-nagne-mcp-7d45b3f8)
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-200--Company_Benchmark-2563eb)](https://anbongu.github.io/nagne-mcp/)
 [![Apify Verified](https://img.shields.io/badge/Apify_Store-Verified_5%2F5_Live-10b981)](https://apify.com/nagne)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](./LICENSE)
-[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anbongu-nagne-mcp-7d45b3f8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anbongu-nagne-mcp-7d45b3f8)
-
 
 Zero-install **Remote Cloud MCP (`/mcp`)**, **OpenAPI 3.1 specs** (ChatGPT Custom GPT Actions, Clay, Zapier, Make), **n8n Verified Creator workflows**, and zero-dependency `stdio` MCP server for Nagne's 5 verified Pure-HTTP market APIs.
 
-> **Interactive Explorer & Savings Calculator:** [anbongu.github.io/nagne-mcp](https://anbongu.github.io/nagne-mcp/) · **AI Citation Files:** [llms.txt](https://anbongu.github.io/nagne-mcp/llms.txt) · [llms-full.txt](https://anbongu.github.io/nagne-mcp/llms-full.txt)
+> **1-Click Free 15-Record Live Trial (Apify Cloud):** [B2B Buying Signals (Clearbit / GLEIF / Form D)](https://apify.com/nagne/b2b-buying-signals) · [7-ATS Career Site Jobs Scraper API](https://apify.com/nagne/career-site-jobs-api) · [Interactive Explorer & Savings Calculator](https://anbongu.github.io/nagne-mcp/)
 
-## Quick Start (Zero Install)
+## Quick Start (Apify Cloud & Zero-Install MCP)
 
+1. **Run Free 15-Record Trial on Apify Store (Recommended):**
+   - [Run `b2b-buying-signals` on Apify Console](https://console.apify.com/actors/rfifkCbHIXlP0sV4j/input) (up to 15 records/run on Free Plan; Paid Plans & x402 Base USDC unlock full bulk runs up to 500 records)
+   - [Run `career-site-jobs-api` on Apify Console](https://console.apify.com/actors/Pgz5YS4mCk2vXtC58/input)
+2. **Connect Claude Code / Cursor Directly to Remote Cloud MCP (`/mcp`):**
 ```bash
-# Run locally over stdio with free live preview mode (no API key needed)
-npx -y github:Anbongu/nagne-mcp
-
-# Or connect Claude Code directly to Remote Cloud MCP (/mcp)
 claude mcp add --transport http nagne-b2b-signals \
   https://nagne--b2b-buying-signals.apify.actor/mcp \
   --header "Authorization: Bearer YOUR_APIFY_TOKEN"
+```
+3. **Optional Local stdio Bridge (2-record sample when `APIFY_TOKEN` is omitted):**
+```bash
+npx -y github:Anbongu/nagne-mcp
 ```
 
 ## 5 Live Public APIs & Cloud MCP Endpoints

@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "B2B Buying Signals, Tech Stack, Clearbit Logo & LEI API",
+    "title": "Clearbit, GLEIF LEI & Form D: B2B Buying Signals & Tech API",
     "version": "4.0.0",
     "description": "Enriches B2B company domains into flat JSON buying signals and hiring signals: DNS TXT/MX verified tech stack, live 7-ATS jobs (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, BreezyHR) with /careers auto-discovery, SEC EDGAR Form D funding (Crunchbase Basic alt), GLEIF LEI corporate registry (OpenCorporates alt), Clearbit Logo API replacement logoUrl + LinkedIn/GitHub/X links, and a 0-100 buyingSignalScore. Runs Pure HTTP + DNS in <4s median with Cloud MCP (/mcp) and OpenAPI 3.1. USE WHEN: enriching Clay tables, company enrichment, or replacing Clearbit, OpenCorporates & Crunchbase basics. DO NOT USE WHEN: scraping private emails or LinkedIn profiles. All-in PPE: $6.00/1k hit companies ($0.006/hit); no-hit/error = $0.00; x402 USDC ready.",
     "contact": {
