@@ -9,8 +9,8 @@ startCommand:
         description: Optional Apify API token from https://console.apify.com/settings/integrations to run full Apify Cloud Actor jobs and enable x402 billing. Leave empty for zero-cost live preview mode (up to 3 records per tool call).
   commandFunction: |-
     (config) => ({
-      command: 'npx',
-      args: ['-y', 'github:Anbongu/nagne-mcp'],
+      command: 'node',
+      args: ['mcp-server/bin/nagne-korea-mcp.mjs'],
       env: config && config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}
     })
   exampleConfig:
