@@ -4,6 +4,8 @@
 [![Live Showcase](https://img.shields.io/badge/Live_Showcase-200--Company_Benchmark-2563eb)](https://anbongu.github.io/nagne-mcp/)
 [![Apify Verified](https://img.shields.io/badge/Apify_Store-Verified_5%2F5_Live-10b981)](https://apify.com/nagne)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate.svg)](./LICENSE)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anbongu-nagne-mcp-7d45b3f8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anbongu-nagne-mcp-7d45b3f8)
+
 
 Zero-install **Remote Cloud MCP (`/mcp`)**, **OpenAPI 3.1 specs** (ChatGPT Custom GPT Actions, Clay, Zapier, Make), **n8n Verified Creator workflows**, and zero-dependency `stdio` MCP server for Nagne's 5 verified Pure-HTTP market APIs.
 
